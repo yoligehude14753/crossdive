@@ -1,5 +1,7 @@
 # <img src="site/mark.svg" width="36" height="36" alt=""> CrossDive
 
+[![npm version](https://img.shields.io/npm/v/crossdive)](https://www.npmjs.com/package/crossdive) [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![node: >=20](https://img.shields.io/badge/node-%E2%89%A520-brightgreen)](https://nodejs.org/en/about/previous-releases)
+
 **English** · [简体中文](README.zh-CN.md) · [Website](https://crossdive.yoliyoli.uk/?lang=en) · [Quick start](#quick-start) · [Offline ZIP v0.1.1](https://github.com/yoligehude14753/crossdive/releases/download/v0.1.1/crossdive-0.1.1.zip)
 
 CrossDive lets your AI assistant read the screen, click buttons, type, and check the result on your computer or Android phone.
