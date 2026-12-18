@@ -59,7 +59,7 @@ npm pack && tar tzf crossdive-0.1.1.tgz | head -30
 
 ## 4. npm 发布
 
-当前状态：`crossdive` 未发布到 npm（registry 上 `crossdive` 返回 404），现阶段交付形态是 `site/crossdive-0.1.1.zip` 源码包。以下命令在首次发布时执行。
+2026-12-18 已发布 `crossdive@0.1.1`（npm，tag latest）。下面的命令留作后续版本发布的检查表。
 
 ```bash
 npm login

@@ -8,7 +8,7 @@
 
 | # | 项 | 验收 |
 |---|---|---|
-| 1 | 未发布到 npm（registry 上 `crossdive` 为 404）；当前交付形态是 `site/crossdive-0.1.1.zip` 源码包 | 干净目录解压源码包后 `npm install && npm run build && node dist/src/cli.js demo` 30 秒内出悬浮层；发布 npm 后换成 `npx -y crossdive@0.1.1 demo` |
+| 1 | 已发布 `crossdive@0.1.1` 到 npm（`npm view crossdive version` = 0.1.1）；源码包 `site/crossdive-0.1.1.zip` 仍在 Release 供离线安装 | 干净缓存下 `npx -y crossdive@0.1.1 demo` 30 秒内出悬浮层；`npx -y crossdive@0.1.1 init --target codex --json` 打出宿主表 |
 | 2 | GitHub 公开仓库 + `LICENSE` + `README.md` | 未登录状态能打开 `https://github.com/yoligehude14753/crossdive` |
 | 3 | GitHub Topics | `mcp` `mcp-server` `computer-use` `gui-agent` `android-automation` `local-llm` `cross-device` |
 | 4 | `assets/demo.gif`（≤5 MB，15 秒） | README 第一屏能看；原片 1080p MP4 备着发社媒 |
