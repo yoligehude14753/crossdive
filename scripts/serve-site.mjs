@@ -9,6 +9,7 @@ import path from "node:path";
 
 const ROOT = path.resolve(process.env.ROOT ?? new URL("../site", import.meta.url).pathname);
 const PORT = Number(process.env.PORT ?? 8790);
+const HOST = process.env.HOST ?? "127.0.0.1";
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -99,6 +100,6 @@ server.keepAliveTimeout = 75_000;
 server.headersTimeout = 80_000;
 server.requestTimeout = 0;
 
-server.listen(PORT, "127.0.0.1", () => {
+server.listen(PORT, HOST, () => {
   console.log(`crossdive site on http://127.0.0.1:${PORT} root=${ROOT}`);
 });
