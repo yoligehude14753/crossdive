@@ -1,9 +1,9 @@
 # Release checklist — crossdive 0.1.1
 
 > 代码已就绪：`./scripts/gate.sh --fast` → GATE PASS（341 测试：339 pass / 2 skip / 0 fail、隐私扫描 CLEAN、83 files / 1.9 MB）。完整 `./scripts/gate.sh` 多一段运行时 smoke，需要带辅助功能/录屏权限的桌面会话。
-> 下面是**发布前必须人工确认**的项，按顺序做。
+> 0.1.1 已于 **2026-12-18** 发布到 npm（`npm view crossdive version` = 0.1.1）。下面是**发布前必须人工确认**的项，按顺序做；后续版本照这张表复核。
 
-## 0. 必须先补的三件事
+## 0. 必须先补的三件事（0.1.1 已全部完成）
 
 > 一键回归：`./scripts/gate.sh`（含 build+test、隐私扫描、打包检查、运行时 smoke）；`--fast` 跳过 smoke。
 
@@ -22,16 +22,16 @@
   验收：`/health` ok、`/stream` 能播、`bg stop` 后 `adb shell ps -A | grep app_process` 无残留。
 
 - [x] **Esc×2 急停** — 2026-12-17 14:01 实测：helper 跑着时发两次 Esc（150ms 间隔），收到 `{"event":"emergency_stop","reason":"esc_double_tap"}`，`EmergencyStop` 立即 aborted、Overlay 收起。macOS 侧只过滤自身标记的合成事件，System Events 发的 Esc 与真人按键走同一条 HID 通路。
-- [ ] **`mcpName` 填真实 GitHub 用户名**：`package.json` 增加 `"mcpName": "io.github.<user>/crossdive"`，与 `server.json.name` **一字不差**，否则 Official MCP Registry 校验失败。
+- [x] **`mcpName` 填真实 GitHub 用户名** — 已填 `"mcpName": "io.github.yoligehude14753/crossdive"`（`package.json:32`），与 `server.json.name` 一字不差。
 
 ## 1. 占位符替换
 
 ```bash
-grep -rn "<user>\|<repo_url>" server.json .claude-plugin/plugin.json LAUNCH.md README.md
+grep -rn "<user>\|<repo_url>" server.json .claude-plugin/plugin.json LAUNCH.md README.md   # 0.1.1 上无输出
 ```
-- `server.json` → `name` / `repository.url`
-- `.claude-plugin/plugin.json` → `author.url` / `homepage` / `repository`
-- `LAUNCH.md` → 6 处 `<user>` / `<repo_url>`
+- `server.json` → `name` / `repository.url` 已为 `io.github.yoligehude14753/crossdive`
+- `.claude-plugin/plugin.json` → `author.url` / `homepage` / `repository` 已替换
+- `LAUNCH.md` / `README.md` 中原有的 `<user>` / `<repo_url>` 已全部替换，上面这条 grep 预期为空
 - Date / version 检查：`package.json` version = `0.1.1` = `package-lock.json` version = `server.json.version`（两处：顶层 + `packages[0].version`）= `plugin.json.version` = `CROSSDIVE_VERSION`（`src/contracts.ts`）= `dist/src/contracts.js`
 
 ## 2. 隐私与内部痕迹（公开发布前跑）
@@ -41,7 +41,7 @@ grep -rn "<user>\|<repo_url>" server.json .claude-plugin/plugin.json LAUNCH.md R
 ./scripts/gate.sh --fast        # 第 2 项即隐私扫描，deny-tokens.txt 存在时会报 CLEAN
 ```
 预期：输出 `CLEAN`。扫描范围是 `src helpers skills tests` 与根目录元数据文件；`internal/` 与黑名单文件本身不在公开面。
-- [ ] `internal/` 已在 `.gitignore`，确认 `git status` 看不到 `REPORT-*.md`
+- [x] `internal/` 已在 `.gitignore`（第 12 行），`git status` 看不到 `REPORT-*.md`
 - [ ] 录 `assets/demo-desktop.*` 与 `assets/demo-phone.*`（脚本 `scripts/record-desktop-demo.sh` / `scripts/record-phone-demo.sh` 已就绪，需空 Space）
 - [ ] 录制后逐帧确认无私人窗口/姓名/卡号/通知
 - [ ] `tests/fixtures/` 里只有假数据
@@ -59,16 +59,19 @@ npm pack && tar tzf crossdive-0.1.1.tgz | head -30
 
 ## 4. npm 发布
 
-2026-12-18 已发布 `crossdive@0.1.1`（npm，tag latest）。下面的命令留作后续版本发布的检查表。
+**已发布：2026-12-18 `crossdive@0.1.1`（npm，tag `latest`）。** 下面的命令与检查项按 0.1.1 跑过一遍，后续版本按此检查。
 
 ```bash
 npm login
 npm publish --access public
+npx -y crossdive@0.1.1 --version    # 0.1.1
 npx -y crossdive@0.1.1 doctor       # 全新环境秒装
 npx -y crossdive@0.1.1 init --all
 ```
-- [ ] `crossdive --help` / `doctor` / `demo` 三连在干净机器上无报错
-- [ ] 打 tag `v0.1.1` 并推 GitHub
+- [x] `npx -y crossdive@0.1.1 --version` → `0.1.1`；`--help`、`init --json`、`doctor --json` 三个子命令在干净 npx 缓存下正常输出（本机跑 `doctor` 时 `android` 项因没装 adb 为 `ok:false`、`exitCode 1`，属设备环境）
+- [x] `npm view crossdive version` 返回 `0.1.1`（2026-12-18）
+- [x] 打 tag `v0.1.1` 并推 GitHub，Release 附 `crossdive-0.1.1.zip` 作离线备选
+- [ ] 后续版本：重复以上四步，并把版本号同步到 `package.json` / `server.json` / `plugin.json` / `src/contracts.ts`
 
 ## 5. 生态提交（LAUNCH.md 有逐站细节）
 

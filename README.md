@@ -1,6 +1,6 @@
 # <img src="site/mark.svg" width="36" height="36" alt=""> CrossDive
 
-**English** · [简体中文](README.zh-CN.md) · [Website](https://crossdive.yoliyoli.uk/?lang=en) · [Quick start](#quick-start) · [Download v0.1.1](https://github.com/yoligehude14753/crossdive/releases/download/v0.1.1/crossdive-0.1.1.zip)
+**English** · [简体中文](README.zh-CN.md) · [Website](https://crossdive.yoliyoli.uk/?lang=en) · [Quick start](#quick-start) · [Offline ZIP v0.1.1](https://github.com/yoligehude14753/crossdive/releases/download/v0.1.1/crossdive-0.1.1.zip)
 
 CrossDive lets your AI assistant read the screen, click buttons, type, and check the result on your computer or Android phone.
 
@@ -16,27 +16,40 @@ These English demos use simulated interfaces. The watch demo ends while sync is 
 
 ## Quick start
 
-Install **Node.js 20+**. The package is on npm as [`crossdive`](https://www.npmjs.com/package/crossdive). Nothing is cloned; `npx` fetches it and the launcher records where it landed.
+Install **Node.js 20+**. The package is published on npm as [`crossdive`](https://www.npmjs.com/package/crossdive); `npm view crossdive version` prints `0.1.1`. Nothing is cloned — `npx` fetches the package and the launcher records where it landed.
 The commands below install the skill for **Codex**. For Claude Code, Antigravity, or WorkBuddy, replace `codex` with `claude`, `agy`, or `workbuddy`, respectively.
 
-**macOS / Linux**
+**macOS / Linux / Windows**
 ```bash
 npx -y crossdive@0.1.1 init --target codex --no-mcp --json
 ```
 
-**Windows PowerShell / cmd**
-```powershell
-cmd.exe /d /c "npm.cmd ci && npm.cmd run build && node dist/src/cli.js init --target codex --no-mcp --json"
-```
+The same line runs in PowerShell and in `cmd.exe`.
 
 Once `ok` is `true`, review any `warnings`, open a new chat in your assistant, and try this prompt.
 > What’s in my current desktop window? Only report what you can read right now. Don’t click or type anything.
+
+`init --json` returns `shim.path`, the launcher it wrote. Call that absolute path for later commands; `npx -y crossdive@0.1.1 <command>` is the same CLI.
 
 <details><summary>Other agents, shared skills, and Claude Desktop</summary>
 
 - Use `cursor`, `qoder`, or `gemini` for Cursor, Qoder, or Gemini.
 - Use `--target agents` for the shared `~/.agents/skills` directory. For a custom location, replace `--target codex` with `--skills-dir "/absolute/path/to/skills"` using the directory your agent scans.
-- Claude Desktop uses MCP. After building, run `node dist/src/cli.js init --target claude-desktop --json` and restart Claude Desktop.
+- Claude Desktop uses MCP: `npx -y crossdive@0.1.1 init --target claude-desktop --json` (no `--no-mcp`), then restart Claude Desktop.
+</details>
+
+<details><summary>Offline install (no registry access)</summary>
+
+npm is the main path. When the machine cannot reach the registry, download [`crossdive-0.1.1.zip`](https://github.com/yoligehude14753/crossdive/releases/download/v0.1.1/crossdive-0.1.1.zip), unpack it into a directory you keep, and build from source:
+
+```bash
+unzip crossdive-0.1.1.zip
+cd crossdive-0.1.1
+npm ci && npm run build
+node dist/src/cli.js init --target codex --no-mcp --json
+```
+
+Keep that directory: the launcher and the MCP entry point into it and into the Node you built with, so moving the directory or switching Node means running `init` again.
 </details>
 
 ## What we tested on real devices
@@ -60,9 +73,18 @@ Desktop clicks use your system pointer. A brief ripple marks each click. On Andr
 
 <details><summary>Check permissions, read the desktop, or uninstall</summary>
 
-From the installation directory, run `node dist/src/cli.js permissions --check --only accessibility --json`. On Windows, proceed only if `windowsAccess.status` is `available`. Then run `node dist/src/cli.js screen --device desktop --json`. If `readStatus` is `readable`, use only the details returned by that call. A title alone confirms only the window name. For `unavailable`, check the reported reason.
+`init --json` returns `shim.path`; use it in place of the command name (prefix `&` before the quoted path in PowerShell).
 
-Run `node dist/src/cli.js uninstall --dry-run` to preview removals across all known agents. Review the list before omitting `--dry-run`. For a custom installation, pass the same `--skills-dir` when uninstalling.
+```bash
+SHIM='<shim.path>'
+"$SHIM" permissions --check --only accessibility --json
+"$SHIM" screen --device desktop --json
+"$SHIM" uninstall --dry-run
+```
+
+On Windows, proceed only if `windowsAccess.status` is `available`. If `readStatus` is `readable`, use only the details returned by that call; a title alone confirms only the window name. For `unavailable`, check the reported reason.
+
+`uninstall --dry-run` previews removals across all known agents. Review the list before omitting `--dry-run`. For a custom installation, pass the same `--skills-dir` when uninstalling.
 </details>
 
 [CLI reference](CONTRACT-CLI.md) · [Agent skill](skills/crossdive/SKILL.md) · [App guides](skills/crossdive/apps/) · [Project status and test results (Chinese)](docs/ARCHITECTURE_FEATURE_LEDGER.md)

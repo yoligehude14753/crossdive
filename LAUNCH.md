@@ -2,13 +2,13 @@
 
 > 这是运营执行清单，不是宣言。每条都是"点哪里、填什么、发什么"。
 > 所有命令只引用 `CONTRACT-CLI.md` 里冻结的写法；品牌写 `CrossDive`，命令写 `crossdive`。
-> GitHub 账号 `yoligehude14753`，仓库 `https://github.com/yoligehude14753/crossdive`，官网 `https://crossdive.yoliyoli.uk`；`assets/demo.gif` 与对比数据仍待补。
+> GitHub 账号 `yoligehude14753`，仓库 `https://github.com/yoligehude14753/crossdive`，官网 `https://crossdive.yoliyoli.uk`；`crossdive@0.1.1` 已发布到 npm；`assets/demo.gif` 已录，对比数据仍待补。
 
 ## 0. T-0 之前必须齐的 8 件事（缺一条就别开始计时）
 
 | # | 项 | 验收 |
 |---|---|---|
-| 1 | 已发布 `crossdive@0.1.1` 到 npm（`npm view crossdive version` = 0.1.1）；源码包 `site/crossdive-0.1.1.zip` 仍在 Release 供离线安装 | 干净缓存下 `npx -y crossdive@0.1.1 demo` 30 秒内出悬浮层；`npx -y crossdive@0.1.1 init --target codex --json` 打出宿主表 |
+| 1 | 已发布 `crossdive@0.1.1` 到 npm（`npm view crossdive version` = 0.1.1，2026-12-18）；`crossdive-0.1.1.zip` 挂在 v0.1.1 Release 供离线安装 | 干净缓存下 `npx -y crossdive@0.1.1 demo` 30 秒内出悬浮层；`npx -y crossdive@0.1.1 init --target codex --json` 打出宿主表 |
 | 2 | GitHub 公开仓库 + `LICENSE` + `README.md` | 未登录状态能打开 `https://github.com/yoligehude14753/crossdive` |
 | 3 | GitHub Topics | `mcp` `mcp-server` `computer-use` `gui-agent` `android-automation` `local-llm` `cross-device` |
 | 4 | `assets/demo.gif`（≤5 MB，15 秒） | README 第一屏能看；原片 1080p MP4 备着发社媒 |
@@ -27,7 +27,7 @@
 
 ### 1.1 Official MCP Registry（第 1 天第 1 小时）
 
-前置：npm 已发布；`package.json` 有 `mcpName`；仓库根有 `server.json`。
+前置：npm 已发布 —— `crossdive@0.1.1` 已上线（`npm view crossdive version` = 0.1.1）；`package.json` 有 `mcpName`；仓库根有 `server.json`。
 
 ```bash
 # 安装发布器
@@ -70,7 +70,7 @@ curl "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.yolig
 ### 1.5 Smithery（第 1 天第 3 小时）
 
 - 仓库根已有 `smithery.yaml`；smithery.ai 登录 → 添加 server → 选 GitHub 仓库 → 让它构建。
-- 成功后地址形如 `https://smithery.ai/server/<namespace>/crossdive`，回到 README 的 Install 段加一行"或在 Smithery 一键装"。
+- 成功后地址形如 `https://smithery.ai/server/<namespace>/crossdive`，回到 README 的快速安装（Quick start）段加一行"或在 Smithery 一键装"。
 - 要点：stdio server 需要 `startCommand` 配置正确（`npx -y crossdive mcp`）；构建失败多半是 Node 版本或启动命令路径，按站点日志改 `smithery.yaml`，不要改 CLI。
 
 ---
@@ -98,7 +98,7 @@ Why it belongs here: it is the only entry I know of that drives an Android
 click-through overlay on the host, and it runs fully against a local
 OpenAI-compatible endpoint.
 
-Verify: npx -y crossdive demo   (read-only, 30 s, no permissions needed)
+Verify: npx -y crossdive@0.1.1 demo   (read-only, 30 s, no permissions needed)
 Repo: https://github.com/yoligehude14753/crossdive
 ```
 
@@ -132,7 +132,7 @@ ripple that never takes focus. Everything speaks one coordinate space, [0,1000],
 on both devices. The loop runs against any OpenAI-compatible endpoint and keeps
 only the last two screenshots to protect the KV cache.
 
-npx -y crossdive demo — read-only, 30 seconds, no permissions needed.
+npx -y crossdive@0.1.1 demo — read-only, 30 seconds, no permissions needed.
 MIT. Feedback on the Android virtual-display approach especially welcome.
 ```
 
@@ -156,7 +156,7 @@ Any OpenAI-compatible endpoint works — Strata, Ollama, llama.cpp, LM Studio,
 vLLM; no --model means "first model the endpoint reports". Rough sizing from my
 own runs: 7–8B needs ~8 GB VRAM class, 14B ~16 GB, 32B ~24 GB.
 
-MIT, npx -y crossdive demo takes 30 s. I would like critique of the
+MIT, npx -y crossdive@0.1.1 demo takes 30 s. I would like critique of the
 image-windowing tradeoff, not stars.
 ```
 
@@ -179,7 +179,7 @@ Android is included: a background virtual display means the agent works in a
 second display, your main screen stays yours, and phone bg handoff returns the
 page to the real screen at payment or password steps.
 
-Installs with npx -y crossdive init; SKILL.md is plain language you can edit.
+Installs with npx -y crossdive@0.1.1 init; SKILL.md is plain language you can edit.
 MIT.
 ```
 
@@ -203,8 +203,8 @@ APK), gives you a live browser preview, and you operate apps there while your
 phone's main screen stays free; phone bg handoff returns the page to the phone
 when a flow hits something sensitive.
 
-npx -y crossdive init wires it into Cursor in about 10 seconds; crossdive demo is
-a read-only 30-second look. MIT, macOS/Windows/Linux.
+npx -y crossdive@0.1.1 init wires it into Cursor in about 10 seconds;
+npx -y crossdive@0.1.1 demo is a read-only 30-second look. MIT, macOS/Windows/Linux.
 ```
 
 ### 3.5 X（一条主推 + 3 条 thread）
@@ -218,7 +218,7 @@ CrossDive does desktop *and* Android: a background virtual display on the phone
 (no APK, main screen stays free), a click-through overlay that never steals
 focus, a loop on your own model.
 
-npx -y crossdive demo — 30 s, read-only. MIT.
+npx -y crossdive@0.1.1 demo — 30 s, read-only. MIT.
 ```
 
 Thread：
@@ -241,7 +241,7 @@ CrossDive 把安卓当一等公民：走 adb 在手机上开一块后台虚拟�
 
 模型可以完全本地：任何 OpenAI 兼容端点都行，循环只留最近两张截图，保 KV 缓存。
 
-MIT，`npx -y crossdive demo` 30 秒只读体验。欢迎拍砖，尤其是虚拟屏那块的取舍。
+MIT，`npx -y crossdive@0.1.1 demo` 30 秒只读体验。欢迎拍砖，尤其是虚拟屏那块的取舍。
 ```
 
 ### 3.7 小红书
@@ -259,7 +259,7 @@ MIT，`npx -y crossdive demo` 30 秒只读体验。欢迎拍砖，尤其是虚�
 
 走到付款、输密码这种地方，一条命令就把页面还回我手机，我自己来。
 
-装起来就一句 npx -y crossdive init，三十秒能看个只读演示。
+装起来就一句 npx -y crossdive@0.1.1 init，三十秒能看个只读演示。
 
 开源 MIT，跑本地模型也行，不花 token 钱。
 ```
@@ -304,11 +304,11 @@ MIT，`npx -y crossdive demo` 30 秒只读体验。欢迎拍砖，尤其是虚�
 
 ---
 
-## 5. 首日时间线（T-0 = `npm publish` 成功那一刻）
+## 5. 首日时间线（T-0 = `npm publish 0.1.1` 成功那一刻，2026-12-18）
 
 | 时间 | 动作 | 完成标志 |
 |---|---|---|
-| T-0h | `npm publish`；干净容器里 `npm i -g crossdive && crossdive init`，再 `crossdive demo` | `init` 打出宿主表 + MCP 条目，重开宿主后工具可见；`demo` 30 秒内出悬浮层 |
+| T-0h | 干净容器里复核 npm 路径：`npx -y crossdive@0.1.1 init --target codex --json`，再 `npx -y crossdive@0.1.1 demo` | `init` 打出宿主表 + MCP 条目，重开宿主后工具可见；`demo` 30 秒内出悬浮层 |
 | T-0h | 干净容器里 `crossdive uninstall` 收尾 | crossdive 条目与文件全部消失，其他配置零改动 |
 | T-0h | 推公开仓库 + 打 Topics + 建 6 个 Roadmap Issue | Issue 全部有验收标准 |
 | T+0~1h | Official MCP Registry：`mcp-publisher publish` + curl 验证 | `search` 返回本条目 |

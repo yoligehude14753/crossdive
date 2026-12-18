@@ -4,6 +4,7 @@
 > Windows 的 `--json` 使用标准 Unicode 转义，可直接通过 Windows PowerShell 5.1 的 `ConvertFrom-Json` 读取中文和 Emoji，无需调整终端代码页。`permissions --open --json` 的 `opened` 只表示是否打开设置，授权状态需用 `--check` 验证。
 > 一般退出码为 `0` 成功、`1` 运行时失败、`2` 参数错误。`permissions` 和 `doctor` 缺少所检查的必需权限时也返回 `2`，宿主应读取 JSON 判断原因。
 > 命令名、子命令名、flag 名一律小写短横线，**不得改名**；文档（SKILL.md / README / LAUNCH）只允许引用这里列的写法。
+> 安装主路径是 npm：`npx -y crossdive@0.1.1 <命令>`（0.1.1 为当前发布版），`init` 写下的 `shim.path` 等价。本文列命令名时写 `crossdive <命令>`，指的都是这个 CLI；源码 ZIP 仅在离线时使用。
 
 ## 顶层命令
 
