@@ -1,17 +1,17 @@
 # CrossDive 项目现状
 
-截至 2026 年 12 月 18 日，CrossDive 0.1.1 的交付物是[源码安装包](../site/crossdive-0.1.1.zip)，官网 [crossdive.yoliyoli.uk](https://crossdive.yoliyoli.uk) 已上线。npm 上 `crossdive` 仍为 404，GitHub 仓库未建，因此所有 `npx -y crossdive` 写法在发布前不可用，安装入口只有源码包。用户在已有 AI 助手里用自然语言操作电脑和 Android，沿用宿主对话与语音输入。连接手机、截图和本地模型按任务启用。
+截至 2026 年 12 月 18 日，CrossDive 已在 [GitHub](https://github.com/yoligehude14753/crossdive) 公开，当前通过 [v0.1.1 源码包](https://github.com/yoligehude14753/crossdive/releases/download/v0.1.1/crossdive-0.1.1.zip) 安装。仓库默认展示[中文 README](../README.md)，顶部可切换到[英文版](../README.en.md)。用户在已有 AI 助手里用自然语言操作电脑和 Android，沿用宿主对话与语音输入。连接手机、截图和本地模型按任务启用。
 
 ## 当前能力
 
 | 能力 | 当前状态与主要缺口 | 详情 |
 |---|---|---|
-| 安装与首次使用 | 安装、诊断和卸载共用目录规则。优先使用宿主指定的配置根。显式选择的宿主配置根与 `CROSSDIVE_HOME` 隔离范围冲突时，写入前停止并说明原因。显式选择 WorkBuddy 且没有配置变量时，同时安装到 `.workbuddy-ai` 和 `.workbuddy`。AGY 使用 `.gemini/config/skills`。共享目录用 `--target agents`，其他扫描目录用 `--skills-dir` 指定绝对路径。文件存在只证明已落盘，宿主调用需看新会话记录。 | [本地首页](../site/index.html) · [安装说明](../README.zh-CN.md) · [Skill](../skills/crossdive/SKILL.md) |
+| 安装与首次使用 | 安装、诊断和卸载共用目录规则。优先使用宿主指定的配置根。显式选择的宿主配置根与 `CROSSDIVE_HOME` 隔离范围冲突时，写入前停止并说明原因。显式选择 WorkBuddy 且没有配置变量时，同时安装到 `.workbuddy-ai` 和 `.workbuddy`。AGY 使用 `.gemini/config/skills`。共享目录用 `--target agents`，其他扫描目录用 `--skills-dir` 指定绝对路径。文件存在只证明已落盘，宿主调用需看新会话记录。 | [本地首页](../site/index.html) · [安装说明](../README.md#快速安装) · [Skill](../skills/crossdive/SKILL.md) |
 | 桌面操作 | macOS 展开 AX 可访问子树并标注浅树。Windows 区分 Session 0、未登录、安全桌面和前台变化。CLI、MCP 和本地循环按设备绑定读屏记录，macOS 和 Windows 输入前核对窗口，按编号点击时重新比对控件。目标变化、读屏失败或操作未确认时停止，不自动重放。 | [桌面驱动](../src/drivers/) · [权限检查](../src/commands/permissions.ts) · [快照](../src/runtime/snapshot-cache.ts) |
 | Android 后台屏 | 逐台检查厂商输入开关，等待系统分发结果并核对同屏变化。Android 11 起按显示器查询窗口并核对根节点，区分可见应用 `visibleApp` 和输入焦点 `activeApp`。读树失败保留错误并返回 `unavailable`，仅在核实窗口没有可用控件时返回 `empty`。K20 用当前 ZIP 在虚拟屏 10 打开设置页，滚动一次后返回 `frame-changed`，两次读屏均为 `readable`，控件由 31 个变为 30 个。停止后无助手、虚拟屏或专用转发残留。厂商开关关闭时的拒绝分支仅有模拟验证。 | [驱动](../src/drivers/android.ts) · [窗口读取](../android-helper/src/dev/crossdive/helper/TreeProbe.java) · [原始真机报告](testing/crossdive-0.1.0-real-device-acceptance-2026-12-17.md) |
 | AI 指针（规划，未实现） | 现状：输入走真实系统指针（macOS `CGEventPost(kCGHIDEventTap)`、Windows `SendInput` 绝对坐标），点击只有 0.42 秒一次性波纹，无持久指针实体。调研结论：系统只有一根硬件光标，第二指针只能「语义操作 + 覆盖层」；CuaDriver 0.36 用 SkyLight 私有通道做到后台点击 8/8 生效、指针 0px。规划为 L0 视觉影子 / L1 语义操作 / L2 后台像素 / L3 会话隔离四层，PoC 已验证 0px、0 次前台切换、59.4fps。 | [调研总纲](research/cursor-independence/00-独立AI指针-调研与规划-20261218.md) · [索引](research/cursor-independence/README.md) · [PoC](internal/cursor-poc/) |
 | 模型与语音 | 默认处理宿主已提交的文字或语音请求。单独录音时，`voice` 负责转写，`voice --run` 在采集完成后交给模型执行。可按需发现本地模型、复用已有识别服务或 Whisper。 | [模型和语音验证](../internal/REPORT-WAVE6.md) |
-| 官网与演示 | [crossdive.yoliyoli.uk](https://crossdive.yoliyoli.uk) 的[中文](../site/index.html?lang=zh)和[英文](../site/index.html?lang=en)页面使用[新标志](../site/mark.svg)，静音自动轮播六个场景，支持手动切换。演示涵盖 YouTube 选片和换片、Mac 剪辑、Windows CAD 打印预览、手机发送徒步路线到手表、查高铁或航班、起草回信。语音文字和执行状态随播放进度切换。「开始使用」的宿主清单、终端命令与 `init.ts` 支持的 9 个 `--target` 一致。静态资源经本机隧道对外，实测单条 mp4 吞吐 7–40 KB/s，首访视频慢。 | [演示轮播](../site/app.js) · [语音时间线](../site/voice.js) · [安装](../site/setup.js) · [录屏工程](../scripts/preview/) |
+| 官网与演示 | [crossdive.yoliyoli.uk](https://crossdive.yoliyoli.uk) 的[中文](../site/index.html?lang=zh)和[英文](../site/index.html?lang=en)页面使用[新标志](../site/mark.svg)，静音自动轮播六个场景，支持手动切换。演示涵盖 YouTube 选片和换片、Mac 剪辑、Windows CAD 打印预览、手机发送徒步路线到手表、查高铁或航班、起草回信。语音文字和执行状态随播放进度切换。「开始使用」的宿主清单、终端命令与 `init.ts` 支持的 9 个 `--target` 一致。两版 README 均使用对应语言的 Mac 剪辑动图，链接到官网同一场景，并提供独立有声 MP4 下载。 | [演示轮播](../site/app.js) · [语音时间线](../site/voice.js) · [安装](../site/setup.js) · [录屏工程](../scripts/preview/) |
 
 [十二条双语录屏](../site/media/)使用合成语音。网页用[无字幕视频](../site/media/player/)配同步语音条，独立 MP4 内嵌动态字幕。中文高铁片剪自 12306 真机录屏，其余使用离线交互页面模拟。Mac 演示使用系统指针和 0.42 秒红色点击波纹，手机指针用于标示触点。手表片停在等待同步。未实测助手端到端完成这些任务。[YouTube](../scripts/preview/youtube.cjs) 和 [Mac 剪辑](../scripts/preview/mac-video.cjs) 使用本机 Apple 壁纸素材，公开前需确认再分发授权或更换。
 
