@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CrossDive AI cursor — idle / resting state
+  frame:      24 x 24 logical pt (viewBox 0 0 24 24)
+  hotspot:    (1.4, 1.4) — the arrow tip, in the same user units
+  fill:       #FF4D2E   stroke: #FFFFFF 1.5px
+  mark:       CrossDive "X" at bottom-right (orange bar + 0.7pt white halo)
+  note:       the drop shadow is a dark edge for light desktops; the white
+              stroke is the edge for dark desktops. Both are inside the frame
+              except the 0.7pt blur spill, which is why the filter region is
+              widened to -20% / 140%.
+  @2x:        render at 48px, do not edit the geometry.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" role="img" aria-label="CrossDive AI cursor"
+     data-hotspot-x="1.4" data-hotspot-y="1.4" data-hotspot-norm-x="58" data-hotspot-norm-y="58">
+  <title>CrossDive AI cursor — idle</title>
+  <defs>
+    <filter id="cd-edge" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="0.6" stdDeviation="0.7" flood-color="#0B0D10" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#cd-edge)">
+    <!-- arrow body: tip sits exactly on the hotspot -->
+    <g transform="translate(1.4 1.4)">
+      <path d="M0 0 L0 16.1 L3.95 12.35 L6.65 18.85 L9.55 17.55 L6.85 11.15 L12.35 11.15 Z"
+            fill="#FF4D2E" stroke="#FFFFFF" stroke-width="1.5"
+            stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+
+    <!-- CrossDive mark: X, 5.2pt arms, 2.2pt bar with a 0.7pt white halo -->
+    <g stroke-linecap="round">
+      <path d="M15.6 15.6 L21.4 21.4 M21.4 15.6 L15.6 21.4"
+            stroke="#FFFFFF" stroke-width="3.0"/>
+      <path d="M15.6 15.6 L21.4 21.4 M21.4 15.6 L15.6 21.4"
+            stroke="#FF4D2E" stroke-width="2.0"/>
+    </g>
+  </g>
+</svg>

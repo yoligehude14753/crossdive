@@ -1,0 +1,72 @@
+{
+  "name": "crossdive",
+  "version": "0.1.1",
+  "description": "Cross-device hands and eyes for coding agents: read the numbered accessibility tree and click by id on Windows/macOS/Linux, or inside an Android background virtual display — with a native click-through overlay and fully local (Strata) operation.",
+  "type": "module",
+  "bin": {
+    "crossdive": "./dist/src/cli.js"
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "files": [
+    "dist/src",
+    "helpers",
+    "skills",
+    "docs",
+    "README.md",
+    "README.zh-CN.md",
+    "assets",
+    "LICENSE",
+    "!dist/src/**/*.map"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yoligehude14753/crossdive.git"
+  },
+  "homepage": "https://crossdive.yoliyoli.uk",
+  "bugs": {
+    "url": "https://github.com/yoligehude14753/crossdive/issues"
+  },
+  "mcpName": "io.github.yoligehude14753/crossdive",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "test": "npm run build && node --import tsx --test tests/*.test.ts",
+    "test:dist": "node --test dist/tests/*.test.js",
+    "demo": "node --import tsx src/cli.ts demo",
+    "doctor": "node --import tsx src/cli.ts doctor",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "accessibility",
+    "android",
+    "android-automation",
+    "claude-code",
+    "computer-use",
+    "cross-device",
+    "cursor",
+    "gui-agent",
+    "linux",
+    "local-llm",
+    "macos",
+    "mcp",
+    "mcp-server",
+    "overlay",
+    "skydive",
+    "strata",
+    "windows"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  }
+}

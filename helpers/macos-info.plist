@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Embedded Info.plist for helpers/macos-helper.m.
+
+  The helper is a bare Mach-O (no .app bundle), so TCC has no bundle to read
+  usage descriptions from. Without NSMicrophoneUsageDescription /
+  NSSpeechRecognitionUsageDescription the first microphone or Speech access
+  aborts the process (SIGABRT: "This app has crashed because it attempted to
+  access privacy-sensitive data without a usage description"). macos.ts links
+  this file into the binary with
+    -sectcreate __TEXT __info_plist <abs path to this file>
+  and hashes its contents into the helper cache key, so an edit here forces a
+  rebuild instead of silently reusing a stale binary.
+-->
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>io.crossdive.macos-helper</string>
+	<key>CFBundleName</key>
+	<string>CrossDive Helper</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1.1</string>
+	<key>CFBundleVersion</key>
+	<string>0.1.1</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>CrossDive records a short voice command for your local agent.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>CrossDive transcribes your voice on-device to drive your Mac.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>LSBackgroundOnly</key>
+	<true/>
+</dict>
+</plist>

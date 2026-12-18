@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrossDive AI 指针 · 视觉与动效预览</title>
+<style>
+  :root {
+    --cd-orange: #FF4D2E;
+    --cd-orange-press: #E03A1F;
+    --cd-ink: #111317;
+    --bg: #F5F6F8;
+    --card: #FFFFFF;
+    --line: #DDDEE2;
+    --text: #14161A;
+    --muted: #5C6068;
+    --stage-a: #FFFFFF;
+    --stage-b: #EDEFF3;
+    --grid: rgba(17, 19, 23, 0.06);
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  body.dark {
+    --bg: #17181A;
+    --card: #202225;
+    --line: #33363B;
+    --text: #F2F3F5;
+    --muted: #9AA0A8;
+    --stage-a: #26282B;
+    --stage-b: #1B1C1F;
+    --grid: rgba(255, 255, 255, 0.055);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    padding: 32px 28px 72px;
+    transition: background 180ms ease, color 180ms ease;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+
+  h1 { font-size: 22px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 15px; margin: 40px 0 12px; letter-spacing: 0.02em; text-transform: none; }
+  h2 .tag { font: 11px var(--mono); color: var(--muted); margin-left: 8px; letter-spacing: 0.04em; }
+  p.lede { margin: 0 0 4px; color: var(--muted); max-width: 70ch; }
+  code, .mono { font-family: var(--mono); font-size: 12px; }
+
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0 14px; }
+  .bar .spacer { flex: 1 1 24px; }
+  button, .chip {
+    font: 12px var(--mono);
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 11px;
+    cursor: pointer;
+    transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
+  }
+  button:hover { border-color: var(--cd-orange); }
+  button[aria-pressed="true"] {
+    border-color: var(--cd-orange);
+    color: var(--cd-orange);
+    box-shadow: inset 0 0 0 1px var(--cd-orange);
+  }
+  button.primary { background: var(--cd-orange); border-color: var(--cd-orange); color: #fff; }
+  button.primary:hover { background: var(--cd-orange-press); border-color: var(--cd-orange-press); }
+  .group { display: inline-flex; gap: 6px; align-items: center; }
+  .group > .lbl { font: 11px var(--mono); color: var(--muted); margin-right: 2px; }
+
+  /* ---------- stage ---------- */
+  .stage-shell {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--stage-a), var(--stage-b));
+    height: 420px;
+    cursor: none;
+    isolation: isolate;
+  }
+  .stage-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+  .stage-note {
+    position: absolute; left: 14px; bottom: 12px; z-index: 4;
+    font: 11px var(--mono); color: var(--muted); pointer-events: none;
+  }
+  #hud {
+    position: absolute; right: 14px; top: 12px; z-index: 4;
+    font: 11px/1.7 var(--mono); color: var(--muted);
+    background: color-mix(in srgb, var(--card) 82%, transparent);
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 6px 9px; min-width: 190px; pointer-events: none;
+    white-space: pre;
+  }
+
+  /* ---------- ghost cursor ---------- */
+  #ghost {
+    position: absolute; left: 0; top: 0;
+    width: calc(var(--k) * 24px); height: calc(var(--k) * 24px);
+    transform: translate3d(120px, 200px, 0);
+    pointer-events: none;
+    z-index: 3;
+    will-change: transform;
+    transition: opacity 240ms ease;
+  }
+  #ghost.is-idle { opacity: 0.55; }
+  #ghostSpring { position: absolute; inset: 0; will-change: transform; }
+  #ghostSpring > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+  #ghostSpring > svg.is-on { display: block; }
+  body.show-hotspot .hotspot { opacity: 1; }
+  .hotspot {
+    position: absolute;
+    left: calc(var(--k) * 1.4px); top: calc(var(--k) * 1.4px);
+    width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px;
+    opacity: 0; transition: opacity 120ms linear;
+    background:
+      linear-gradient(var(--cd-orange), var(--cd-orange)) 50% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--cd-orange), var(--cd-orange)) 0 50% / 100% 1px no-repeat;
+    mix-blend-mode: multiply;
+  }
+  body.dark .hotspot { mix-blend-mode: screen; }
+  .press-ring {
+    position: absolute;
+    left: calc(var(--k) * 1.4px); top: calc(var(--k) * 1.4px);
+    width: calc(var(--k) * 19.2px); height: calc(var(--k) * 19.2px);
+    margin: calc(var(--k) * -9.6px) 0 0 calc(var(--k) * -9.6px);
+    border-radius: 50%;
+    border: calc(var(--k) * 1.4px) solid var(--cd-orange);
+    opacity: 0; transform: scale(0.86);
+    transition: opacity 90ms linear, transform 90ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  #ghost.is-pressed .press-ring { opacity: 0.62; transform: scale(1); }
+
+  /* ---------- ripple (pure CSS keyframes) ---------- */
+  #rippleLayer { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+  .ripple { position: absolute; width: 0; height: 0; }
+  .ripple span {
+    position: absolute;
+    width: calc(var(--rs) * 42px); height: calc(var(--rs) * 42px);
+    margin: calc(var(--rs) * -21px) 0 0 calc(var(--rs) * -21px);
+    border: calc(var(--rs) * 2.2px) solid var(--cd-orange);
+    border-radius: 50%;
+    opacity: 0;
+    animation: cdRipple 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .ripple span:nth-child(2) {
+    border-width: calc(var(--rs) * 1.5px);
+    animation-delay: 90ms;
+  }
+  @keyframes cdRipple {
+    0%   { transform: scale(0.15); opacity: 0.55; }
+    55%  { opacity: 0.26; }
+    100% { transform: scale(1);    opacity: 0; }
+  }
+  body.reduced .ripple span { animation: cdRippleFlat 140ms linear both; }
+  body.reduced .ripple span:nth-child(2) { animation-delay: 40ms; }
+  @keyframes cdRippleFlat {
+    0%   { transform: scale(0.96); opacity: 0.45; }
+    100% { transform: scale(1);    opacity: 0; }
+  }
+
+  .trail-dot {
+    position: absolute; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px;
+    border-radius: 50%;
+    background: var(--cd-orange);
+    opacity: 0.5;
+    animation: cdTrail 520ms ease-out both;
+  }
+  @keyframes cdTrail {
+    0%   { transform: scale(1);   opacity: 0.5; }
+    100% { transform: scale(0.35); opacity: 0; }
+  }
+
+  /* ---------- size row ---------- */
+  .row { display: flex; flex-wrap: wrap; gap: 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .sizes { gap: 12px; }
+  .size-card { flex: 1 1 220px; }
+  .size-card .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .size-card .head b { font: 12px var(--mono); }
+  .size-card .head span { font: 11px var(--mono); color: var(--muted); }
+  .size-box {
+    height: 112px; border-radius: 10px; position: relative;
+    background:
+      linear-gradient(160deg, var(--stage-a), var(--stage-b));
+    border: 1px solid var(--line);
+    display: grid; place-items: center;
+  }
+  .size-box .hot {
+    position: absolute; width: 11px; height: 11px;
+    background:
+      linear-gradient(var(--cd-orange), var(--cd-orange)) 50% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--cd-orange), var(--cd-orange)) 0 50% / 100% 1px no-repeat;
+    opacity: 0.85; pointer-events: none;
+  }
+  .size-box .anchor { position: relative; }
+  .size-box svg { display: block; }
+
+  /* ---------- comparison ---------- */
+  .cmp { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 760px) { .cmp { grid-template-columns: 1fr; } }
+  .cmp-card .themes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .theme-pad {
+    border-radius: 10px; border: 1px solid var(--line);
+    height: 132px; display: flex; align-items: center; justify-content: space-around;
+    padding: 0 12px;
+  }
+  .theme-pad.light { background: #F5F6F8; }
+  .theme-pad.dark { background: #1E1E1E; }
+  .spec { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .spec em { font: 10px var(--mono); font-style: normal; color: var(--muted); }
+  .theme-pad.dark .spec em { color: #9AA0A8; }
+  .theme-pad.light .spec em { color: #5C6068; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font: 11px var(--mono); color: var(--muted); font-weight: 500; }
+  td.num { font-family: var(--mono); white-space: nowrap; }
+  .note { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+  .kbd { font: 11px var(--mono); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+</style>
+</head>
+<body>
+
+<!-- ============ sprite: single source of truth for the cursor art ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="cd-edge" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="0.6" stdDeviation="0.7" flood-color="#0B0D10" flood-opacity="0.38"/>
+    </filter>
+    <filter id="cd-edge-press" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="0.6" stdDeviation="0.7" flood-color="#0B0D10" flood-opacity="0.42"/>
+    </filter>
+
+    <symbol id="cd-cursor" viewBox="0 0 24 24">
+      <g filter="url(#cd-edge)">
+        <g transform="translate(1.4 1.4)">
+          <path d="M0 0 L0 16.1 L3.95 12.35 L6.65 18.85 L9.55 17.55 L6.85 11.15 L12.35 11.15 Z"
+                fill="#FF4D2E" stroke="#FFFFFF" stroke-width="1.5"
+                stroke-linejoin="round" stroke-linecap="round"/>
+        </g>
+        <g stroke-linecap="round">
+          <path d="M15.6 15.6 L21.4 21.4 M21.4 15.6 L15.6 21.4" stroke="#FFFFFF" stroke-width="3.0"/>
+          <path d="M15.6 15.6 L21.4 21.4 M21.4 15.6 L15.6 21.4" stroke="#FF4D2E" stroke-width="2.0"/>
+        </g>
+      </g>
+    </symbol>
+
+    <symbol id="cd-cursor-press" viewBox="0 0 24 24">
+      <g filter="url(#cd-edge-press)">
+        <g transform="translate(1.4 1.4) scale(0.9)">
+          <path d="M0 0 L0 16.1 L3.95 12.35 L6.65 18.85 L9.55 17.55 L6.85 11.15 L12.35 11.15 Z"
+                fill="#E03A1F" stroke="#FFFFFF" stroke-width="1.5"
+                stroke-linejoin="round" stroke-linecap="round"/>
+          <g stroke-linecap="round">
+            <path d="M15.6 15.6 L21.4 21.4 M21.4 15.6 L15.6 21.4" stroke="#FFFFFF" stroke-width="3.0"/>
+            <path d="M15.6 15.6 L21.4 21.4 M21.4 15.6 L15.6 21.4" stroke="#E03A1F" stroke-width="2.0"/>
+          </g>
+        </g>
+      </g>
+    </symbol>
+
+    <!-- shape references for the side-by-side test (approximate geometry, not bitmaps) -->
+    <symbol id="sys-macos" viewBox="0 0 20 28">
+      <path d="M2 2 L2 22.5 L7.1 17.7 L10.4 25.6 L13.6 24.1 L10.4 16.5 L17.3 16.5 Z"
+            fill="#0B0B0C" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sys-win" viewBox="0 0 20 28">
+      <path d="M2 2 L2 22.5 L7.1 17.7 L10.4 25.6 L13.6 24.1 L10.4 16.5 L17.3 16.5 Z"
+            fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <h1>CrossDive 专属 AI 指针 · 视觉与动效预览</h1>
+  <p class="lede">
+    主色 <code>#FF4D2E</code>（对比 <code>#FF5A36</code> 后选定，理由见 06-brand-cursor-spec.md）。
+    画面内所有指针均由 <code>crossdive-cursor.svg</code> 同一份几何渲染，只换尺寸，不换造型。
+  </p>
+
+  <div class="bar">
+    <div class="group">
+      <span class="lbl">背景</span>
+      <button data-theme="light" aria-pressed="true">浅色桌面 #F5F6F8</button>
+      <button data-theme="dark" aria-pressed="false">深色桌面 #1E1E1E</button>
+    </div>
+    <div class="group">
+      <span class="lbl">尺寸</span>
+      <button data-size="40" aria-pressed="true">40pt</button>
+      <button data-size="32" aria-pressed="false">32pt</button>
+      <button data-size="24" aria-pressed="false">24pt</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="group">
+      <button id="btnReplay" class="primary">▶ 回放轨迹</button>
+      <button id="btnClick">单击一次</button>
+      <button id="btnHotspot" aria-pressed="false">热点十字</button>
+      <button id="btnReduced" aria-pressed="false">减少动态</button>
+    </div>
+  </div>
+
+  <div class="stage-shell" id="stage">
+    <div id="rippleLayer"></div>
+
+    <div id="ghost" style="--k:1.667; --rs:1;">
+      <div id="ghostSpring">
+        <svg class="is-on idle-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="#cd-cursor"/></svg>
+        <svg class="press-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="#cd-cursor-press"/></svg>
+        <span class="hotspot"></span>
+      </div>
+      <span class="press-ring"></span>
+    </div>
+
+    <div id="hud"></div>
+    <div class="stage-note">在画布内任意位置点击：指针滑行 → 到达微过冲 → 按下 → 0.42s 双圈波纹 · <span class="kbd">Esc</span> 停止</div>
+  </div>
+
+  <h2>尺寸档位<span class="tag">tipping / 命中点固定为图形内 1.4pt</span></h2>
+  <div class="row sizes">
+    <div class="card size-card">
+      <div class="head"><b>40 pt</b><span>默认 · @2x = 80 px</span></div>
+      <div class="size-box"><span class="anchor" data-cursor="40"></span><span class="hot" style="left:calc(50% - 20px + 2.33px);top:calc(50% - 20px + 2.33px)"></span></div>
+    </div>
+    <div class="card size-card">
+      <div class="head"><b>32 pt</b><span>中等密度屏幕</span></div>
+      <div class="size-box"><span class="anchor" data-cursor="32"></span><span class="hot" style="left:calc(50% - 16px + 1.87px);top:calc(50% - 16px + 1.87px)"></span></div>
+    </div>
+    <div class="card size-card">
+      <div class="head"><b>24 pt</b><span>最小可用档 · @2x = 48 px</span></div>
+      <div class="size-box"><span class="anchor" data-cursor="24"></span><span class="hot" style="left:calc(50% - 12px + 1.4px);top:calc(50% - 12px + 1.4px)"></span></div>
+    </div>
+  </div>
+  <p class="note">
+    三档共用同一份 24×24 几何，按 <code>size/24</code> 等比缩放；光栅资源只导出 <code>24@2x = 48px</code> 与
+    <code>40@2x = 80px</code> 两套，其余由矢量缩放，避免小尺寸下描边被重采样糊掉。
+  </p>
+
+  <h2>与系统指针并排<span class="tag">一眼分辨</span></h2>
+  <div class="cmp">
+    <div class="card cmp-card">
+      <b>CrossDive AI 指针</b>
+      <p class="note">橙红实体 + 1.5pt 白描边 + 右下角 X 标识，色相在系统指针里不存在。</p>
+      <div class="themes">
+        <div class="theme-pad light">
+          <div class="spec"><svg width="40" height="40" viewBox="0 0 24 24"><use href="#cd-cursor"/></svg><em>浅色桌面</em></div>
+        </div>
+        <div class="theme-pad dark">
+          <div class="spec"><svg width="40" height="40" viewBox="0 0 24 24"><use href="#cd-cursor"/></svg><em>深色桌面</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="card cmp-card">
+      <b>系统指针（几何示意，非截图）</b>
+      <p class="note">macOS 近黑填充 + 白描边；Windows 白填充 + 黑描边。二者都只有明度，没有色相。</p>
+      <div class="themes">
+        <div class="theme-pad light">
+          <div class="spec"><svg width="34" height="44" viewBox="0 0 20 28"><use href="#sys-macos"/></svg><em>macOS 风格</em></div>
+          <div class="spec"><svg width="34" height="44" viewBox="0 0 20 28"><use href="#sys-win"/></svg><em>Windows 风格</em></div>
+        </div>
+        <div class="theme-pad dark">
+          <div class="spec"><svg width="34" height="44" viewBox="0 0 20 28"><use href="#sys-macos"/></svg><em>macOS 风格</em></div>
+          <div class="spec"><svg width="34" height="44" viewBox="0 0 20 28"><use href="#sys-win"/></svg><em>Windows 风格</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>动效参数<span class="tag">与实现同步</span></h2>
+  <div class="card">
+    <table>
+      <tr><th>阶段</th><th>数值</th><th>说明</th></tr>
+      <tr><td>出现</td><td class="num">scale 0.6 → 1 + fade 120ms</td><td>cubic-bezier(0.2, 0.8, 0.3, 1)，从热点为原点</td></tr>
+      <tr><td>滑行时长</td><td class="num">t = clamp(120, 90 + 0.35·d, 700) ms</td><td>d 为逻辑点距离；本页按此模型实时计算</td></tr>
+      <tr><td>长距离曲线</td><td class="num">cubic-bezier(0.33, 0, 0.25, 1)</td><td>d ≥ 180pt：先加速后减速</td></tr>
+      <tr><td>短距离曲线</td><td class="num">cubic-bezier(0.16, 1, 0.3, 1)</td><td>d &lt; 180pt：纯减速，避免起手迟滞</td></tr>
+      <tr><td>到达微过冲</td><td class="num">≤ 2.2pt / 180ms</td><td>沿运动方向，回落到 0</td></tr>
+      <tr><td>按下</td><td class="num">scale 0.90 + #E03A1F + 外圈 90ms</td><td>热点不位移</td></tr>
+      <tr><td>点击波纹</td><td class="num">420ms，ease-out，双圈错峰 90ms</td><td>半径 0.52×size（40pt → 20.8pt），opacity 0.55 → 0</td></tr>
+      <tr><td>空闲</td><td class="num">1.5s → opacity 0.55（240ms）</td><td>任何移动立刻恢复 1.0</td></tr>
+      <tr><td>任务结束</td><td class="num">220ms 淡出</td><td>不缩放，避免"缩没了"的玩具感</td></tr>
+    </table>
+  </div>
+
+  <p class="note">
+    自包含：本页无外部字体、脚本、图片依赖，双击即可打开。截图用参数：<code>?theme=dark&amp;size=40</code>、
+    <code>?theme=light&amp;size=24</code>、<code>?reduced=1</code>。<code>prefers-reduced-motion: reduce</code>
+    会自动切到"减少动态"模式（跳变定位 + 140ms 静态淡出），也可用上方按钮手动覆盖。
+  </p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var stage = document.getElementById("stage");
+  var ghost = document.getElementById("ghost");
+  var spring = document.getElementById("ghostSpring");
+  var idleSvg = ghost.querySelector(".idle-svg");
+  var pressSvg = ghost.querySelector(".press-svg");
+  var rippleLayer = document.getElementById("rippleLayer");
+  var hud = document.getElementById("hud");
+
+  var K = 1.4 / 24;                 // hotspot offset in units of cursor size
+  var state = { x: 120, y: 210, size: 40, gen: 0, d: 0, dur: 0, ease: "-" };
+  var lastTrail = 0;
+  var idleTimer = 0;
+
+  var reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var reduced = reduceQuery.matches || false;
+
+  /* ---------------- math ---------------- */
+  function clamp(lo, v, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function easeOutQuad(t) { return 1 - (1 - t) * (1 - t); }
+  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function durFor(d) { return clamp(120, 90 + 0.35 * d, 700); }
+  function easeFor(d) { return d >= 180 ? easeInOutCubic : (d >= 70 ? easeOutCubic : easeOutQuad); }
+  function easeName(d) { return d >= 180 ? "inOutCubic" : (d >= 70 ? "outCubic" : "outQuad"); }
+
+  /* ---------------- render ---------------- */
+  function applySize(px) {
+    state.size = px;
+    var k = px / 24;
+    ghost.style.setProperty("--k", k);
+    ghost.style.setProperty("--rs", (px / 40).toFixed(3));
+    ghost.style.width = px + "px";
+    ghost.style.height = px + "px";
+    render();
+  }
+
+  function render() {
+    var hs = state.size * K;
+    ghost.style.transform = "translate3d(" + (state.x - hs).toFixed(2) + "px," +
+                            (state.y - hs).toFixed(2) + "px,0)";
+  }
+
+  function hudWrite() {
+    var fps = fpsValue ? fpsValue.toFixed(0) : "--";
+    hud.textContent =
+      "d      " + state.d.toFixed(0) + " pt\n" +
+      "t      " + state.dur.toFixed(0) + " ms\n" +
+      "ease   " + state.ease + "\n" +
+      "size   " + state.size + " pt\n" +
+      "fps    " + fps;
+  }
+
+  /* ---------------- fps ---------------- */
+  var fpsFrames = 0, fpsLast = performance.now(), fpsValue = 0;
+  function fpsTick(now) {
+    fpsFrames++;
+    if (now - fpsLast >= 500) {
+      fpsValue = (fpsFrames * 1000) / (now - fpsLast);
+      fpsFrames = 0; fpsLast = now;
+      hudWrite();
+    }
+    requestAnimationFrame(fpsTick);
+  }
+  requestAnimationFrame(fpsTick);
+
+  /* ---------------- idle ---------------- */
+  function wake() {
+    ghost.classList.remove("is-idle");
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () {
+      if (!ghost.classList.contains("is-pressed")) ghost.classList.add("is-idle");
+    }, 1500);
+  }
+
+  /* ---------------- trail ---------------- */
+  function addTrail(x, y) {
+    var dot = document.createElement("div");
+    dot.className = "trail-dot";
+    dot.style.left = x + "px";
+    dot.style.top = y + "px";
+    rippleLayer.appendChild(dot);
+    setTimeout(function () { dot.remove(); }, 560);
+  }
+  function clearTrail() {
+    Array.prototype.forEach.call(rippleLayer.querySelectorAll(".trail-dot"), function (d) { d.remove(); });
+  }
+
+  /* ---------------- press + ripple ---------------- */
+  function spawnRipple(x, y) {
+    var r = document.createElement("div");
+    r.className = "ripple";
+    r.style.left = x + "px";
+    r.style.top = y + "px";
+    r.style.setProperty("--rs", (state.size / 40).toFixed(3));
+    r.innerHTML = "<span></span><span></span>";
+    rippleLayer.appendChild(r);
+    setTimeout(function () { r.remove(); }, 760);
+  }
+
+  function pressFx(x, y) {
+    ghost.classList.add("is-pressed");
+    idleSvg.classList.remove("is-on");
+    pressSvg.classList.add("is-on");
+    spawnRipple(x, y);
+    setTimeout(function () {
+      ghost.classList.remove("is-pressed");
+      pressSvg.classList.remove("is-on");
+      idleSvg.classList.add("is-on");
+      wake();
+    }, 90);
+  }
+
+  /* ---------------- overshoot ---------------- */
+  function overshoot(dx, dy, d) {
+    if (reduced || d < 40) return;
+    var len = Math.hypot(dx, dy) || 1;
+    var ux = dx / len, uy = dy / len;
+    var mag = Math.min(2.2, d * 0.012);
+    if (typeof spring.animate !== "function") return;
+    spring.animate([
+      { transform: "translate(0,0)" },
+      { transform: "translate(" + (ux * mag).toFixed(2) + "px," + (uy * mag).toFixed(2) + "px)" },
+      { transform: "translate(" + (ux * -mag * 0.25).toFixed(2) + "px," + (uy * -mag * 0.25).toFixed(2) + "px)" },
+      { transform: "translate(0,0)" }
+    ], { duration: 180, easing: "cubic-bezier(0.34,1.2,0.64,1)" });
+  }
+
+  /* ---------------- glide ---------------- */
+  function glideTo(tx, ty) {
+    var myGen = ++state.gen;
+    var sx = state.x, sy = state.y;
+    var d = Math.hypot(tx - sx, ty - sy);
+    var dur = reduced ? 0 : durFor(d);
+    var ease = reduced ? function () { return 1; } : easeFor(d);
+
+    state.d = d;
+    state.dur = dur;
+    state.ease = reduced ? "reduced" : easeName(d);
+    hudWrite();
+    wake();
+
+    return new Promise(function (resolve) {
+      if (d < 0.5) { resolve(); return; }
+      var t0 = performance.now();
+
+      function frame(now) {
+        if (myGen !== state.gen) return;         // superseded by a newer move
+        var t = dur === 0 ? 1 : Math.min(1, (now - t0) / dur);
+        var k = ease(t);
+        state.x = sx + (tx - sx) * k;
+        state.y = sy + (ty - sy) * k;
+        render();
+        if (now - lastTrail > 26) { lastTrail = now; addTrail(state.x, state.y); }
+        if (t < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          state.x = tx; state.y = ty; render();
+          overshoot(tx - sx, ty - sy, d);
+          resolve();
+        }
+      }
+
+      if (dur === 0) {
+        state.x = tx; state.y = ty; render();
+        overshoot(tx - sx, ty - sy, d);
+        resolve();
+        return;
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  function clickAt(x, y) {
+    pressFx(x, y);
+  }
+
+  /* ---------------- scripted replay ---------------- */
+  var PATH = [
+    [0.10, 0.24],
+    [0.52, 0.16],
+    [0.84, 0.42],
+    [0.60, 0.80],
+    [0.24, 0.60]
+  ];
+  var replayToken = 0;
+
+  async function replay() {
+    var my = ++replayToken;
+    clearTrail();
+    for (var i = 0; i < PATH.length; i++) {
+      if (my !== replayToken) return;
+      var x = PATH[i][0] * stage.clientWidth;
+      var y = PATH[i][1] * stage.clientHeight;
+      await glideTo(x, y);
+      if (my !== replayToken) return;
+      clickAt(x, y);
+      await new Promise(function (r) { setTimeout(r, 280); });
+    }
+  }
+
+  /* ---------------- wiring ---------------- */
+  stage.addEventListener("pointerdown", function (e) {
+    e.preventDefault();
+    replayToken++;
+    var r = stage.getBoundingClientRect();
+    var x = clamp(8, e.clientX - r.left, r.width - 8);
+    var y = clamp(8, e.clientY - r.top, r.height - 8);
+    glideTo(x, y).then(function () { clickAt(x, y); });
+  });
+
+  document.getElementById("btnReplay").addEventListener("click", function (e) {
+    e.stopPropagation();
+    replay();
+  });
+
+  document.getElementById("btnClick").addEventListener("click", function (e) {
+    e.stopPropagation();
+    replayToken++;
+    var r = stage.getBoundingClientRect();
+    var x = r.width * (0.3 + Math.random() * 0.4);
+    var y = r.height * (0.3 + Math.random() * 0.4);
+    glideTo(x, y).then(function () { clickAt(x, y); });
+  });
+
+  var btnHotspot = document.getElementById("btnHotspot");
+  btnHotspot.addEventListener("click", function () {
+    var on = btnHotspot.getAttribute("aria-pressed") !== "true";
+    btnHotspot.setAttribute("aria-pressed", String(on));
+    document.body.classList.toggle("show-hotspot", on);
+  });
+
+  var btnReduced = document.getElementById("btnReduced");
+  btnReduced.setAttribute("aria-pressed", String(reduced));
+  if (reduced) document.body.classList.add("reduced");
+  btnReduced.addEventListener("click", function () {
+    reduced = !reduced;
+    btnReduced.setAttribute("aria-pressed", String(reduced));
+    document.body.classList.toggle("reduced", reduced);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-theme]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var dark = btn.getAttribute("data-theme") === "dark";
+      document.body.classList.toggle("dark", dark);
+      Array.prototype.forEach.call(document.querySelectorAll("[data-theme]"), function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-size]"), function (btn) {
+    btn.addEventListener("click", function () {
+      applySize(parseInt(btn.getAttribute("data-size"), 10));
+      Array.prototype.forEach.call(document.querySelectorAll("[data-size]"), function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+    });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { replayToken++; state.gen++; }
+  });
+
+  /* static size row gets the same geometry, only scaled */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cursor]"), function (host) {
+    var px = parseInt(host.getAttribute("data-cursor"), 10);
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", px);
+    svg.setAttribute("height", px);
+    var use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    use.setAttribute("href", "#cd-cursor");
+    svg.appendChild(use);
+    host.appendChild(svg);
+  });
+
+  /* URL 参数：preview.html?theme=dark&size=32&reduced=1 —— 方便截图与验收 */
+  (function fromQuery() {
+    var q = new URLSearchParams(location.search);
+    var th = q.get("theme");
+    if (th) {
+      var tb = document.querySelector('[data-theme="' + th + '"]');
+      if (tb) tb.click();
+    }
+    var sz = q.get("size");
+    if (sz) {
+      var sb = document.querySelector('[data-size="' + sz + '"]');
+      if (sb) sb.click();
+    }
+    if (q.get("reduced") === "1" && !reduced) btnReduced.click();
+  })();
+
+  applySize(40);
+  state.x = stage.clientWidth * 0.24;
+  state.y = stage.clientHeight * 0.42;
+  render();
+  wake();
+  hudWrite();
+})();
+</script>
+</body>
+</html>

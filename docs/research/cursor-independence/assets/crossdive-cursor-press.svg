@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CrossDive AI cursor — pressed state (held 90 ms, or until pointer up)
+  frame:    24 x 24 logical pt
+  hotspot:  unchanged at (1.4, 1.4) — the compression pivots on the tip, so the
+            cursor never drifts away from the click point
+  change:   scale 0.90 about the tip + fill #FF4D2E -> #E03A1F + recoil arc
+  ring:     the pressed-state outer ring (r = 0.40 x cursor size, 1.4pt stroke,
+            opacity 0.62) is a separate layer: a ring centred on the hotspot
+            cannot fit inside a 24x24 frame whose hotspot sits in the corner.
+            The host composites it under this bitmap — see ripple.svg
+            (.press-ring) and 06-brand-cursor-spec.md.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" role="img" aria-label="CrossDive AI cursor — pressed"
+     data-hotspot-x="1.4" data-hotspot-y="1.4" data-hotspot-norm-x="58" data-hotspot-norm-y="58">
+  <title>CrossDive AI cursor — pressed</title>
+  <defs>
+    <filter id="cd-edge-press" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="0.6" stdDeviation="0.7" flood-color="#0B0D10" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#cd-edge-press)">
+    <!-- arrow body + mark, compressed 0.90 about the tip (path origin == tip) -->
+    <g transform="translate(1.4 1.4) scale(0.9)">
+      <path d="M0 0 L0 16.1 L3.95 12.35 L6.65 18.85 L9.55 17.55 L6.85 11.15 L12.35 11.15 Z"
+            fill="#E03A1F" stroke="#FFFFFF" stroke-width="1.5"
+            stroke-linejoin="round" stroke-linecap="round"/>
+      <g stroke-linecap="round">
+        <path d="M15.6 15.6 L21.4 21.4 M21.4 15.6 L15.6 21.4" stroke="#FFFFFF" stroke-width="3.0"/>
+        <path d="M15.6 15.6 L21.4 21.4 M21.4 15.6 L15.6 21.4" stroke="#E03A1F" stroke-width="2.0"/>
+      </g>
+    </g>
+  </g>
+</svg>

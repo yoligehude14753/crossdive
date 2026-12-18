@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CrossDive stage</title>
+<style>
+  :root {
+    --ink: #1b1b1f;
+    --paper: #fbfaf7;
+    --line: #d8d4cc;
+    --accent: #e5484d;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background-color: var(--paper);
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 26px 26px;
+    color: var(--ink);
+    font: 16px/1.45 -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+    user-select: none;
+  }
+  .topbar {
+    position: fixed;
+    top: 14px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    color: #6d6a63;
+    font-size: 13px;
+    letter-spacing: .02em;
+  }
+  .topbar b { color: var(--ink); font-weight: 600; letter-spacing: 0; }
+  .stage {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3.2vw;
+    align-items: center;
+    padding: 0 6vw;
+  }
+  .box {
+    position: relative;
+    height: 34vh;
+    border: 2px solid #2b2b31;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 6px 8px 0 rgba(27, 27, 31, .08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.6vh 1.2vw;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  }
+  .box .text {
+    font-size: clamp(20px, 2.5vw, 42px);
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.2;
+    word-break: break-word;
+    white-space: pre-wrap;
+    color: var(--ink);
+  }
+  .box .hint {
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #a9a49a;
+  }
+  .box:not(.has-text) .text::after {
+    content: "empty box";
+    color: #c3beb3;
+    font-weight: 400;
+    font-size: .6em;
+  }
+  .box.active {
+    border-color: var(--accent);
+    box-shadow: 6px 8px 0 rgba(229, 72, 77, .18), 0 0 0 4px rgba(229, 72, 77, .14);
+    transform: translateY(-2px);
+  }
+  .box.flash { animation: pop .4s ease-out; }
+  @keyframes pop {
+    0%   { box-shadow: 0 0 0 0 rgba(229, 72, 77, .45), 6px 8px 0 rgba(27,27,31,.08); }
+    100% { box-shadow: 0 0 0 22px rgba(229, 72, 77, 0), 6px 8px 0 rgba(27,27,31,.08); }
+  }
+  .arrow {
+    position: absolute;
+    top: 50%;
+    height: 2px;
+    background: #2b2b31;
+    transform: translateY(-50%);
+    opacity: .35;
+  }
+  .footer {
+    position: fixed;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 12px;
+    color: #a09b91;
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <span><b>CrossDive stage</b> — offline fallback for <code>record-desktop-demo.sh --stage local</code></span>
+    <span>no network, no account, no private window</span>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="box" data-box="1"><span class="hint">box 1</span><span class="text"></span></div>
+    <div class="box" data-box="2"><span class="hint">box 2</span><span class="text"></span></div>
+    <div class="box" data-box="3"><span class="hint">box 3</span><span class="text"></span></div>
+  </div>
+
+  <div class="footer">click a box, then type — the click and the text render exactly like a real canvas would</div>
+
+<script>
+  (function () {
+    const boxes = Array.from(document.querySelectorAll('.box'));
+    let active = null;
+
+    function setText(box, text) {
+      box.querySelector('.text').textContent = text;
+      box.classList.toggle('has-text', text.trim().length > 0);
+    }
+
+    function focusBox(box) {
+      boxes.forEach((b) => b.classList.remove('active'));
+      active = box;
+      if (!active) return;
+      active.classList.add('active', 'flash');
+      setTimeout(() => active && active.classList.remove('flash'), 420);
+    }
+
+    boxes.forEach((box) => {
+      box.addEventListener('mousedown', () => focusBox(box));
+      box.addEventListener('click', () => focusBox(box));
+    });
+
+    // Keystrokes typed by `crossdive type "..."` land here — no focus stealing, no clipboard.
+    document.addEventListener('keydown', (e) => {
+      if (!active) return;
+      const el = active.querySelector('.text');
+      if (e.key === 'Enter') { setText(active, el.textContent + '\n'); e.preventDefault(); return; }
+      if (e.key === 'Backspace') { setText(active, el.textContent.slice(0, -1)); e.preventDefault(); return; }
+      if (e.key === 'Escape') { focusBox(null); return; }
+      if (e.key.length === 1) { setText(active, el.textContent + e.key); e.preventDefault(); }
+    });
+
+    // Pre-seed so a first frame is never an empty white page if the actions stall.
+    setText(boxes[0], 'Agent');
+    setText(boxes[1], 'CrossDive');
+    setText(boxes[2], 'Desktop + Android');
+  })();
+</script>
+</body>
+</html>

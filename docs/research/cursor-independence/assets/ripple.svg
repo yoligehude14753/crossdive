@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CrossDive cursor effect layer — press ring + click ripple
+  frame:     48 x 48 units, effect origin at (24, 24)
+             the layer renders at 2x the cursor size, so 1 unit = size/24 pt
+             and the radii are size-relative: press ring r 9.6 = 0.40 x size,
+             ripple end r 12.5 = 0.52 x size
+  behaviour: opens as a looping demo (two rings, 420 ms ease-out, 90 ms apart)
+  runtime:   add class "cd-controlled" to the root <svg> to stop the loop and
+             drive states from code:
+                 .cd-pressed  -> press ring fades in (90 ms)
+                 .cd-clicking -> one ripple burst (re-trigger by toggling)
+  reduced motion: prefers-reduced-motion collapses the burst to a 140 ms fade.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"
+     role="img" aria-label="CrossDive cursor ripple">
+  <title>CrossDive cursor ripple</title>
+  <style>
+    .press-ring {
+      fill: none;
+      stroke: #FF4D2E;
+      stroke-width: 1.4;
+      opacity: 0;
+      transition: opacity 90ms linear;
+    }
+    .ripple {
+      fill: none;
+      stroke: #FF4D2E;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      transform-origin: 24px 24px;
+      opacity: 0;
+      animation: cd-ripple 420ms cubic-bezier(0.22, 1, 0.36, 1) both infinite;
+    }
+    .ripple-b {
+      stroke-width: 1.5;
+      animation-delay: 90ms;
+    }
+    @keyframes cd-ripple {
+      0%   { transform: scale(0.15); opacity: 0.55; }
+      55%  { opacity: 0.26; }
+      100% { transform: scale(1);    opacity: 0; }
+    }
+    @keyframes cd-ripple-flat {
+      0%   { transform: scale(0.96); opacity: 0.45; }
+      100% { transform: scale(1);    opacity: 0; }
+    }
+
+    /* runtime-driven mode */
+    .cd-controlled .ripple { animation: none; }
+    .cd-controlled.cd-clicking .ripple {
+      animation: cd-ripple 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .cd-controlled.cd-clicking .ripple-b { animation-delay: 90ms; }
+    .cd-controlled.cd-pressed .press-ring { opacity: 0.62; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ripple { animation: cd-ripple-flat 140ms linear both infinite; }
+      .cd-controlled.cd-clicking .ripple { animation: cd-ripple-flat 140ms linear both; }
+      .cd-controlled.cd-clicking .ripple-b { animation-delay: 40ms; }
+    }
+  </style>
+
+  <!-- press ring: composited under the 24x24 cursor bitmap -->
+  <g class="press-ring">
+    <circle cx="24" cy="24" r="9.6"/>
+  </g>
+
+  <!-- two staggered ripple rings, end radius 12.5 units = 0.52 x cursor size -->
+  <circle class="ripple" cx="24" cy="24" r="12.5"/>
+  <circle class="ripple ripple-b" cx="24" cy="24" r="12.5"/>
+</svg>

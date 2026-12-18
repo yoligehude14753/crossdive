@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.yoligehude14753/crossdive",
+  "description": "Cross-device GUI agent: desktop + Android background virtual display, click-through overlay.",
+  "version": "0.1.1",
+  "repository": {
+    "url": "https://github.com/yoligehude14753/crossdive",
+    "source": "github"
+  },
+  "website_url": "https://crossdive.yoliyoli.uk",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "crossdive",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

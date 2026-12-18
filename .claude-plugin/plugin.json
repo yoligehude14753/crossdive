@@ -1,0 +1,36 @@
+{
+  "name": "crossdive",
+  "version": "0.1.1",
+  "description": "Cross-device GUI control for coding agents: read a numbered accessibility tree and click by element id on the desktop or inside an Android background virtual display, with a native click-through overlay on the host and a live MJPEG preview of the phone screen.",
+  "author": {
+    "name": "CrossDive Contributors",
+    "url": "https://github.com/yoligehude14753/crossdive"
+  },
+  "homepage": "https://crossdive.yoliyoli.uk",
+  "repository": "https://github.com/yoligehude14753/crossdive",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "computer-use",
+    "gui-agent",
+    "screen-reader",
+    "android-automation",
+    "android-virtual-display",
+    "adb",
+    "accessibility-tree",
+    "click-through-overlay",
+    "cross-device",
+    "local-first",
+    "strata",
+    "claude-code",
+    "cursor"
+  ],
+  "skills": "./skills/",
+  "mcpServers": {
+    "crossdive": {
+      "command": "crossdive",
+      "args": ["mcp"]
+    }
+  }
+}

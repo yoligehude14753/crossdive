@@ -1,0 +1,75 @@
+/* CrossDive quick start, scoped to the native setup dialog.
+   Load after styles.css in index.html.
+   Uses the site's local fonts and native form controls. */
+#setup {
+  --pad:clamp(18px,4.7vw,34px); --fg:#1d1e1a; --muted:#60615c; --paper:#fffefb;
+  --rule:#e5e5dd; --accent:#e14d25;
+  margin:auto; width:min(630px,calc(100vw - 32px)); max-width:none; max-height:min(860px,90dvh);
+  overflow:auto; scroll-padding-top:78px; overscroll-behavior:contain; border:1px solid #15160e16; border-radius:24px;
+  background:var(--paper); color:var(--fg); padding:0; box-shadow:0 28px 80px #2424222b,0 5px 14px #24242212;
+  font:inherit; font-size:15px; line-height:1.52; text-align:left; text-wrap:initial;
+}
+#setup::backdrop { background:#181a2059; backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px) }
+#setup, #setup * { box-sizing:border-box }
+#setup [hidden] { display:none }
+#setup :is(h2,h3,p,pre) { margin:0; letter-spacing:normal }
+#setup button, #setup select { font:inherit; font-weight:550; cursor:pointer; line-height:1.24; color:inherit; outline-offset:2px }
+#setup button { border:0; padding:0; background:transparent; display:inline-flex; align-items:center; justify-content:center; gap:7px }
+#setup :is(button,select,summary,a):focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+#setup svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.8; flex:none }
+#setup .dialog-top { display:flex; align-items:center; justify-content:space-between; padding:22px var(--pad) 16px; background:var(--paper); position:sticky; top:0; z-index:1 }
+#setup .dialog-top h2 { font:inherit; font-size:28px; font-weight:680; line-height:1.17; letter-spacing:-.035em; color:var(--fg) }
+#setup .close, #setup .copy { border-radius:50%; width:36px; height:36px; flex:none; background:#f1f1eb; margin:0; color:var(--fg) }
+#setup .close svg { width:21px; height:21px }
+#setup .start { margin:0; padding:0 var(--pad) 8px; width:100%; max-width:none }
+#setup .setup-head { border:0; padding:0; display:block }
+#setup .switch { background:#f1f1ec; border:0; border-radius:12px; padding:4px; display:flex; width:100%; gap:4px }
+#setup .switch button { flex:1; color:var(--muted); border-radius:9px; min-height:38px; font-size:14px }
+#setup .switch button[aria-pressed=true] { background:white; color:var(--fg); box-shadow:0 1px 4px #1516101a,0 0 0 1px #12140a08 }
+#setup .switch button[aria-pressed=true] svg { color:var(--accent) }
+#setup .step { display:block; padding:22px 0; border:0; overflow-wrap:anywhere }
+#setup .step[hidden] { display:none }
+#setup .step + .step { border-top:1px solid var(--rule) }
+#setup h3 { font:inherit; color:var(--fg); font-weight:660; font-size:18px; letter-spacing:-.022em; margin-bottom:7px }
+#setup p { font:inherit; font-size:14px; line-height:1.58; color:var(--muted); max-width:none }
+#setup .inline { color:var(--fg); font-weight:600; display:inline; text-decoration:underline; text-underline-offset:3px; text-decoration-color:#999991 }
+#setup .inline svg { width:14px; height:14px; vertical-align:-2px }
+#setup .install, #setup select { min-height:40px; font-size:14px; border-radius:10px; padding:9px 14px }
+#setup .install.primary { background:var(--fg); color:white; margin-top:14px; box-shadow:none; transform:none }
+#setup .install.secondary, #setup select { background:var(--paper); border:1px solid #cecec5 }
+#setup .target, #setup .target label { display:flex; gap:10px; align-items:center; flex-wrap:wrap; min-width:0; max-width:100% }
+#setup .target { margin:14px 0 0; justify-content:space-between }
+#setup .target label { flex:1 1 218px; font-size:13px; color:var(--muted) }
+#setup select { flex:1; min-width:0; max-width:100%; color:var(--fg); padding:6px 8px; text-overflow:ellipsis }
+#setup .hint { font-size:13px; line-height:1.5; color:var(--muted); display:block; margin-top:10px }
+#setup details { margin:12px 0 0; font-size:14px; display:block }
+#setup summary { cursor:pointer; font-weight:550; list-style:none; display:flex; align-items:baseline; gap:9px; line-height:1.48; padding:2px 0; color:var(--fg); width:fit-content }
+#setup summary::-webkit-details-marker { display:none }
+#setup summary::before { content:'+'; color:var(--accent); font:500 17px/1 sans-serif; width:11px; flex:none }
+#setup details[open] summary::before { content:'−' }
+#setup details p, #setup details+p { margin-top:9px; font-size:14px }
+#setup .snippet, #setup .example { display:flex; gap:8px; align-items:center; justify-content:space-between; background:#f5f5ef; padding:12px 12px 12px 15px; margin-top:12px; border-radius:12px; border:1px solid #ededE6; color:#343532; max-width:100% }
+#setup pre { flex:1; white-space:pre-wrap; min-width:0; overflow-wrap:anywhere; word-break:normal; font:400 12.5px/1.6 Plex,ui-monospace,monospace }
+#setup .ask pre { font-family:inherit; font-size:14px; font-weight:500; line-height:1.55 }
+#setup #install-prompt { max-height:33dvh; overflow:auto; font-size:13px; padding-right:4px; overscroll-behavior:contain }
+#setup .copy { background:white; box-shadow:0 1px 4px #10100e0f; border-radius:9px; align-self:flex-start }
+#setup .copy svg { width:17px; height:17px }
+#setup button.copied { background:#ddf2e4; color:#15543b; border-color:#c5e4cc }
+#setup .copied::after { display:none }
+#setup .copy span { font-size:10px }
+@media (hover:hover) {
+  #setup .install.primary:not(.copied):hover { background:#383935 }
+  #setup :is(.close,.copy,.secondary):not(.copied):hover { background:#e8e8e1 }
+  #setup summary:hover, #setup a:hover { color:var(--accent) }
+}
+@media (max-width:540px) {
+  #setup { width:calc(100vw - 20px); max-height:94dvh; scroll-padding-top:63px; border-radius:19px }
+  #setup .dialog-top { padding-block:15px 12px }
+  #setup .dialog-top h2 { font-size:24px }
+  #setup .target, #setup .target label { width:100%; flex-basis:100% }
+  #setup .install { width:100%; min-height:43px }
+  #setup .step { padding:18px 0 }
+  #setup .copy { width:33px; height:33px }
+  #setup .snippet, #setup .example { padding:10px; gap:7px }
+  #setup pre { font-size:12px }
+}

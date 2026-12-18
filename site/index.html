@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CrossDive — Control your devices by voice with your local agent</title>
+<meta name="description" content="Talk to your local agent to control apps on your computer and Android phone with CrossDive." data-zh-description="用 CrossDive，让本地 agent 根据你的语音指令操作电脑和安卓手机。">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="mark.svg?v=2"><link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="setup.css">
+<script src="setup.js" defer></script><script src="voice.js" defer></script><script src="app.js" defer></script></head>
+<body id="top">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="1.8"/><path d="M8 21h8m-4-4v4"/></symbol>
+<symbol id="mobile" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="2.6"/><path d="M10 18.5h4"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="cut" viewBox="0 0 24 24"><path d="M3 10h18v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10 2 6a1.3 1.3 0 0 1 1-1.5l15-3a1.3 1.3 0 0 1 1.5 1l.8 3.7Z M7 4l4 4m2-5 4 4m-7 7 4 2-4 2Z"/></symbol>
+<symbol id="cad" viewBox="0 0 24 24"><path d="m12 2 10 5.3-10 5.4L2 7.3 12 2Zm-10 10 10 5.3L22 12M2 16.7 12 22l10-5.3"/></symbol>
+<symbol id="watch" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="4.5"/><path d="M8 5l1-3h6l1 3M8 19l1 3h6l1-3m-4-10v3l2 1M20 10v3"/></symbol>
+<symbol id="ticket" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4Z M15 5v2m0 4v2m0 4v2"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+</defs></svg>
+<header class="mast wrap"><a class="wordmark" href="#top"><img src="mark.svg?v=2" alt="" width="35" height="35">CrossDive</a>
+<nav><a href="crossdive-0.1.1.zip" download class="src"><svg><use href="#download"/></svg><span data-zh="源码">Source</span></a><button id="language" type="button"><svg><use href="#globe"/></svg><span lang="zh-Hans">中文</span></button><button class="primary" id="begin" aria-haspopup="dialog"><span data-zh="开始使用">Get started</span><svg><use href="#arrow"/></svg></button></nav></header>
+<main class="wrap">
+<section class="intro">
+<h1><span data-zh="动动嘴，">Talk to your local agent.</span><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span data-zh="让本地 agent"></span><span data-zh="替你操作所有设备">Control all your devices.</span></h1>
+</section>
+<section id="demos" aria-label="Interactive demos" data-alternative="操作演示">
+<div class="scenes" role="group" aria-label="Choose a demo" data-alternative="选择演示">
+<button class="scene" data-scene="youtube" aria-pressed="true" aria-controls="showcase"><svg><use href="#youtube"/></svg><span class="name"><span data-zh="播放和切换视频">Play and switch videos</span><span class="compact" data-zh="看视频">YouTube</span><small>YouTube</small></span><i class="go"><svg><use href="#arrow"/></svg></i></button>
+<button class="scene" data-scene="mac-video" aria-pressed="false" aria-controls="showcase"><svg><use href="#cut"/></svg><span class="name"><span data-zh="剪一段视频">Trim a video</span><span class="compact" data-zh="剪视频">Edit video</span><small>Final Cut Pro</small></span><i class="go"><svg><use href="#arrow"/></svg></i></button>
+<button class="scene" data-scene="win-cad" aria-pressed="false" aria-controls="showcase"><svg><use href="#cad"/></svg><span class="name"><span data-zh="预览 CAD 图纸">Preview a floor plan</span><span class="compact" data-zh="看图纸">CAD</span><small>AutoCAD</small></span><i class="go"><svg><use href="#arrow"/></svg></i></button>
+<button class="scene" data-scene="watch" aria-pressed="false" aria-controls="showcase"><svg><use href="#watch"/></svg><span class="name"><span data-zh="把路线发到手表">Send a route to a watch</span><span class="compact" data-zh="发路线">Watch</span><small>Garmin Connect</small></span><i class="go"><svg><use href="#arrow"/></svg></i></button>
+<button class="scene" data-scene="travel" aria-pressed="false" aria-controls="showcase"><svg><use href="#ticket"/></svg><span class="name"><span data-zh="查高铁票">Find a flight</span><span class="compact" data-zh="查高铁">Flights</span><small>Android</small></span><i class="go"><svg><use href="#arrow"/></svg></i></button>
+<button class="scene" data-scene="mail" aria-pressed="false" aria-controls="showcase"><svg><use href="#mail"/></svg><span class="name"><span data-zh="起草回信">Draft a reply</span><span class="compact" data-zh="回邮件">Email</span><small>Mail</small></span><i class="go"><svg><use href="#arrow"/></svg></i></button>
+</div>
+<div id="showcase" data-state="listening">
+<div class="caption"><div class="speech"><span class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><div class="speech-text"><span id="transcript"></span><i></i></div></div>
+<div class="state" role="status"><i></i><span id="phase"></span></div></div>
+<div class="movie"><button id="surface" type="button"><video id="film" muted playsinline disablepictureinpicture disableremoteplayback preload="auto" tabindex="-1"></video></button></div>
+</div></section>
+</main>
+<footer class="wrap"><span>CrossDive · MIT</span><a href="crossdive-0.1.1.zip" download>v0.1.1 <svg><use href="#download"/></svg></a></footer>
+<dialog id="setup" aria-labelledby="setup-title"><div class="dialog-top"><h2 id="setup-title" data-zh="开始使用">Get started</h2><button class="close" aria-label="Close" data-alternative="关闭"><svg><use href="#close"/></svg></button></div>
+<section id="start" class="start"><div class="setup-head">
+<div class="switch" role="group" aria-label="Device" data-alternative="设备"><button data-device="desktop" aria-pressed="true"><svg><use href="#screen"/></svg><span data-zh="电脑">Desktop</span></button><button data-device="phone" aria-pressed="false"><svg><use href="#mobile"/></svg><span data-zh="手机">Android</span></button></div></div>
+<div class="step"><h3><span data-zh="让助手安装">Ask your agent</span></h3><div><p data-zh="把安装提示词发给你的本地 agent。它会安装 CrossDive，检查权限，再看看你打开的窗口里有什么。">Paste the prompt into your local agent. It installs CrossDive, checks permissions and tries to read the window you have open.</p>
+<button class="primary install" data-copy="install-prompt" aria-live="polite">Copy install prompt</button><details><summary data-zh="查看安装提示词">View the prompt</summary><div class="snippet ask"><pre id="install-prompt"></pre><button class="copy"></button></div></details></div></div>
+<div class="step" id="manual"><h3><span data-zh="或用终端安装">Or use a terminal</span></h3><div><p><a class="inline" download href="crossdive-0.1.1.zip"><span data-zh="下载源码包">Download the source</span> <svg><use href="#download"/></svg></a><span data-zh="，解压后在文件夹里运行下面的命令。需要 Node.js 20 或更高版本，装好后保留这个文件夹。">, unzip it and run this command in the extracted folder. Use Node.js 20 or later and keep the folder after setup.</span></p>
+<div class="target"><label><span data-zh="安装到">Install for</span><select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option><option value="cursor">Cursor</option><option value="workbuddy">WorkBuddy AI / WorkBuddy</option><option value="qoder">Qoder</option><option value="agy">Antigravity (AGY)</option><option value="gemini">Gemini</option><option value="agents" data-zh="Agent Skills（共享目录）">Agent Skills (shared)</option><option value="claude-desktop">Claude Desktop</option></select></label><button class="install secondary" data-copy="init-cmd" aria-live="polite">Copy terminal command</button></div><div class="snippet"><pre id="init-cmd"></pre><button class="copy"></button></div>
+<span class="hint" data-zh="装好后，按提示重启助手，开个新对话试试。">After setup, restart if prompted and try it in a new chat.</span>
+<details><summary data-zh="其他 Skill 目录和自定义配置">Other Skill directories and profiles</summary><p data-zh="AGY 使用用户目录 ~/.gemini/config/skills，Gemini 使用 ~/.gemini/skills。Claude Code 和 Codex 分别沿用 CLAUDE_CONFIG_DIR 和 CODEX_HOME。WorkBuddy 优先用 WORKBUDDY_CONFIG_DIR，其次用 CODEBUDDY_CONFIG_DIR，均未设置时显式安装会写入 ~/.workbuddy-ai/skills 和 ~/.workbuddy/skills。">AGY uses ~/.gemini/config/skills for user Skills. Gemini uses ~/.gemini/skills. Claude Code and Codex respect CLAUDE_CONFIG_DIR and CODEX_HOME respectively. WorkBuddy uses WORKBUDDY_CONFIG_DIR, then CODEBUDDY_CONFIG_DIR. Without either override, an explicit install writes both ~/.workbuddy-ai/skills and ~/.workbuddy/skills.</p><p data-zh="其他宿主可把命令中的 --target 及其值换成 --skills-dir，后接用引号包住的 Skill 扫描目录绝对路径。安装器在该目录下写入 crossdive/SKILL.md。Windows 请用实际盘符和完整路径。">For another host, replace --target and its value with --skills-dir followed by the quoted absolute directory the host scans for Skills. The installer writes crossdive/SKILL.md directly under it. On Windows use the full path including the actual drive letter.</p></details>
+<details id="mcp-help"><summary data-zh="其他 MCP 客户端">Other MCP clients</summary><p data-zh="用 Claude Desktop 的话，在上方选它就行。其他客户端请先在源码目录依次运行 npm ci 和 npm run build。再运行下面这行，把生成的配置加到客户端，重启即可。">For Claude Desktop, select it above. For other clients, run npm ci and npm run build in the source folder. Run the line below, add the resulting configuration to your client and restart it.</p><div class="snippet"><pre>node -p "JSON.stringify({command:process.execPath,args:[require('path').resolve('dist/src/cli.js'),'mcp']})"</pre><button class="copy"></button></div></details></div></div>
+<div class="step" data-guide="desktop"><h3><span data-zh="试着说一句">Try it out</span></h3><div><p data-zh="打开一个常用的软件，把下面这句话说给助手听，打字也行。第一次用时，按系统提示授权。">Open an app and say or type this in your chat. Grant access if your computer asks.</p>
+<div class="snippet ask"><pre data-zh="用 CrossDive 看看我现在打开的窗口里有什么，先别点。">Use CrossDive to tell me what’s in the window I have open. Don’t click anything yet.</pre><button class="copy"></button></div>
+<details><summary data-zh="支持哪些电脑？">Supported systems</summary><p data-zh="macOS 13 及以上，要装命令行工具，权限按任务给。Windows 10/11 走 UI Automation。Linux 用 X11 截图加 xdotool，Wayland 只支持一部分；没有截图工具就读不了屏，没有 xdotool 或 ydotool 就点不了也打不了字。">macOS 13 or later with the Command Line Tools, permissions granted per task. Windows 10/11 through UI Automation. Linux through X11 screenshots and xdotool, Wayland only partly: without a screenshot tool it can’t read the screen, without xdotool or ydotool it can’t click or type.</p></details></div></div>
+<div class="step" data-guide="phone" hidden><h3><span data-zh="连上安卓手机">Connect Android</span></h3><div><p data-zh="电脑装好 Android 平台工具（adb），手机上不用另装 App。打开手机的 USB 调试，插上数据线并点允许，也可以用 Wi-Fi 配对。">Install Android Platform-Tools (adb) on your computer. On your phone, turn on USB debugging, plug in a data cable and approve the connection. You can also pair over Wi-Fi. No phone app is needed.</p>
+<details><summary data-zh="用 Wi-Fi 配对（Android 11 及以上）">Pair over Wi-Fi (Android 11+)</summary><p data-zh="电脑和手机连上同一个 Wi-Fi。在手机上打开「开发者选项 → 无线调试 → 使用配对码配对设备」。在电脑终端用弹窗里的地址和端口运行第一行，按提示输入配对码。第二行用无线调试主页上的地址和端口。">Connect both devices to the same Wi-Fi. On your phone, open Developer options → Wireless debugging → Pair device with pairing code. Use the address and port in the dialog for the first command. Enter the pairing code when prompted. Use the address and port on the main Wireless debugging screen for the second command.</p><pre class="example">adb pair IP:PAIR_PORT
+adb connect IP:CONNECT_PORT</pre></details>
+<p data-zh="连上后，试着让助手在后台查个设置，手机主屏留给你用。">Once connected, try a background task that leaves your phone’s main screen free.</p>
+<div class="snippet ask"><pre data-zh="在手机后台打开设置，搜一下“蓝牙”，告诉我有哪些选项。">Open Settings in the background on my phone, search for Bluetooth and tell me what options you see.</pre><button class="copy"></button></div>
+<details><summary data-zh="怎么看进度、接手操作？">Watch or take over</summary><p data-zh="想看进度，就说“在这台电脑的浏览器里打开实时预览”。要自己接手时，说“先停一下，把应用切回手机主屏”。">To follow along, say “Open a live preview in my browser.” To take over, say “Pause and move the app back to my phone’s main screen.”</p></details></div></div>
+</section></dialog>
+</body></html>

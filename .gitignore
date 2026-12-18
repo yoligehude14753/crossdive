@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.cache/
+*.log
+*.tgz
+.DS_Store
+.env
+.env.*
+helpers/bin/
+
+# internal working notes (never publish)
+internal/
+
+# internal probe scripts — stay in the working tree, never in the public repo
+scripts/w1-real-e2e.ts
+scripts/w4-probe.ts
+
+# 本机私有黑名单与发布包备份
+scripts/deny-tokens.txt
+site/.crossdive-*.zip.bak-*
