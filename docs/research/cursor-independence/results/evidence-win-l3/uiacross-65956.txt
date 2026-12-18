@@ -1,0 +1,14 @@
+﻿== cross-session UIA 2026-12-18T12:05:18 ==
+winsta=Service-0x0-62cc21f$ desktop=Default session=0
+session1_process_count=131
+EnumWindows(session0)count=1
+  hwnd=0x8680210 pid=27592 title="管理员: c:\windows\system32\windowspowershell\v1.0\powershell.exe"
+root.name= class=#32769
+uia_window_count=0 session1_hits=0
+-- probe hwnd 0x65956 --
+GetWindowThreadProcessId tid=0x0 pid=0 err=1400
+FromHandle EX ElementNotAvailableException HResult=0x80040201 msg=无法识别的错误。
+FromPoint OK name=
+FocusedElement name= pid=1640
+OpenProcess(session1 pid=4428)=OK
+GetProcessById session=1 MainWindowHandle=0x0

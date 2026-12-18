@@ -1,0 +1,95 @@
+﻿
+=== edition ===
+
+
+ProductName    : Windows 10 Home China
+EditionID      : CoreCountrySpecific
+DisplayVersion : 25H2
+CurrentBuild   : 26200
+UBR            : 9974
+
+
+
+
+=== rdp-host ===
+fDenyTSConnections=1
+TermService=Stopped
+TermService startType=Manual
+rdp-tcp listener: 0 conns
+netstat 3389:
+
+RDP listener keys:
+Console, RDP-Tcp
+
+=== rdp-host-optional-features ===
+total features=99
+
+FeatureName                         State
+-----------                         -----
+VirtualMachinePlatform            Enabled
+Microsoft-RemoteDesktopConnection Enabled
+
+
+
+
+=== sandbox ===
+WindowsSandbox.exe=False
+Containers-DisposableClientVM feature=
+
+=== hyperv ===
+
+
+Manufacturer              : LENOVO
+Model                     : 83DJ
+HypervisorPresent         : True
+NumberOfLogicalProcessors : 22
+TotalPhysicalMemory       : 33752997888
+
+
+
+
+
+
+Name                                    : Intel(R) Core(TM) Ultra 7 155H
+VirtualizationFirmwareEnabled           : False
+SecondLevelAddressTranslationExtensions : False
+VMMonitorModeExtensions                 : False
+
+
+
+bcdedit hypervisorlaunchtype:
+hypervisorlaunchtype    Auto
+vmcompute service=Stopped
+VBox/Disk: (Get-CimInstance Win32_LogicalDisk)
+
+DeviceID FreeGB SizeGB
+-------- ------ ------
+C:        105.9    400
+D:         89.3  551.6
+
+
+
+cpu cores=22
+
+=== rdp-client ===
+mstsc=True
+
+=== session1-user ===
+LL\24183
+
+=== vm-platform-features(registry) ===
+Containers, GuestCommunicationServices, HvSocket, VirtualDevices, Worker
+
+=== gpu ===
+
+
+Name                 : GameViewer Virtual Display Adapter
+DriverVersion        : 15.6.5.199
+VideoModeDescription : 
+
+Name                 : Intel(R) Arc(TM) Graphics
+DriverVersion        : 32.0.101.8132
+VideoModeDescription : 2880 x 1800 x 4294967296 绉嶉鑹?
+
+
+

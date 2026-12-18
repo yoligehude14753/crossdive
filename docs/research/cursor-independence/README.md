@@ -13,6 +13,7 @@
 | 06 | 品牌指针规格 | #FF4D2E、热点 (58,58)、`t=clamp(120,90+0.35d,700)`、420ms 波纹 |
 | 07 | cua 后台点击实测 | 8/8 生效、指针 0px、前台 0 次；foreground 对照必动指针 |
 | 08 | actor PoC 报告 | 自建常驻 actor：0px、0 次前台切换、59.4fps |
+| 13 | [Windows 隔离 L3 实测](13-windows-isolation-l3.md) | CreateDesktop 只给无头桌面；跨会话 UIA 0x80040201；Home 缺 RDP/Sandbox/Hyper-V |
 
 资产：`assets/`（SVG 指针、按下态、波纹、preview.html、cua-verify-raw）
 PoC：`../../internal/cursor-poc/`（源码 + demo.sh + evidence/）

@@ -41,6 +41,21 @@ static NSString *attrStr(AXUIElementRef e, CFStringRef a){
   return s;
 }
 
+static NSArray *attributeChildren(AXUIElementRef e, CFStringRef a){
+  NSMutableArray *out=[NSMutableArray array];
+  CFTypeRef v=NULL;
+  if(AXUIElementCopyAttributeValue(e,a,&v)==kAXErrorSuccess&&v){
+    if(CFGetTypeID(v)==CFArrayGetTypeID()){
+      for(CFIndex i=0;i<CFArrayGetCount((CFArrayRef)v);i++){
+        AXUIElementRef c=(AXUIElementRef)CFArrayGetValueAtIndex((CFArrayRef)v,i);
+        if(c) [out addObject:(__bridge id)c];
+      }
+    }
+    CFRelease(v);
+  }
+  return out;
+}
+
 static NSArray *childrenOf(AXUIElementRef e){
   NSMutableArray *out=[NSMutableArray array];
   AXUIElementRef app=e; // children attribute
@@ -69,12 +84,19 @@ static void walkDump(AXUIElementRef e,int depth,int maxdepth,NSMutableString *ou
   CFArrayRef acts=NULL; NSMutableString *actstr=[NSMutableString string];
   if(AXUIElementCopyActionNames(e,&acts)==kAXErrorSuccess&&acts){
     for(CFIndex i=0;i<CFArrayGetCount(acts);i++)
-      [actstr appendFormat:@"%@%@",i?",":"",(__bridge NSString*)CFArrayGetValueAtIndex(acts,i)];
+      [actstr appendFormat:@"%s%@",i?",":"",(__bridge NSString*)CFArrayGetValueAtIndex(acts,i)];
     CFRelease(acts);
   }
   NSString *ident=attrStr(e,CFSTR("AXIdentifier"));
   [out appendFormat:@"%d|%@|%@|%@|%@|%@|%@|%@|%@|%@|%@\n",depth,role,sub,title,desc,val,pos,size,actstr,help,ident];
-  for(id c in childrenOf(e)){
+  NSArray *kids=childrenOf(e);
+  if(depth==0){
+    NSMutableArray *extra=[NSMutableArray array];
+    [extra addObjectsFromArray:attributeChildren(e,CFSTR("AXWindows"))];
+    [extra addObjectsFromArray:attributeChildren(e,CFSTR("AXMenuBar"))];
+    kids=extra;
+  }
+  for(id c in kids){
     if((*count)>20000) return;
     walkDump((__bridge AXUIElementRef)c,depth+1,maxdepth,out,count);
   }
@@ -92,8 +114,15 @@ static void collectMatches(AXUIElementRef e,int depth,int maxdepth,NSString *q,
   NSString *ident=attrStr(e,CFSTR("AXIdentifier"));
   NSString *hay=[NSString stringWithFormat:@"%@|%@|%@|%@|%@",role,title,desc,val,ident];
   BOOL ok=[hay rangeOfString:q options:NSCaseInsensitiveSearch].location!=NSNotFound;
-  if(ok) [hits addObject:@[[NSValue valueWithPointer:(__bridge void*)CFRetain(e)],role?:@"",title?:@"",desc?:@"",val?:@""]];
-  for(id c in childrenOf(e)){
+  if(ok){ CFRetain(e); [hits addObject:@[[NSValue valueWithPointer:(const void *)CFBridgingRetain((__bridge id)e)],role?:@"",title?:@"",desc?:@"",val?:@""]]; }
+  NSArray *kids=childrenOf(e);
+  if(depth==0){
+    NSMutableArray *extra=[NSMutableArray array];
+    [extra addObjectsFromArray:attributeChildren(e,CFSTR("AXWindows"))];
+    [extra addObjectsFromArray:attributeChildren(e,CFSTR("AXMenuBar"))];
+    kids=extra;
+  }
+  for(id c in kids){
     collectMatches((__bridge AXUIElementRef)c,depth+1,maxdepth,q,hits,visited);
   }
 }
@@ -117,10 +146,9 @@ typedef struct { int winid; } SampleCtx;
 static int cmd_sample(double dur, NSString *out, int targetWin){
   [[NSFileManager defaultManager] createFileAtPath:out contents:nil attributes:nil];
   NSMutableString *buf=[NSMutableString stringWithString:
-    @"epoch_ms\tcg_x\tcg_y\tfront_bundle\tfront_pid\tfront_win\ttarget_winidx\ttarget_zcount\tspace\n"];
+    @"epoch_ms\tcg_x\tcg_y\tfront_bundle\tfront_pid\tfront_win\ttarget_winidx\tzwindows\n"];
   double t0=nowMs(), lastW=-1e9;
-  NSString *fb=@"",*fw=@"",*fi=@"",*sp=@"";
-  int lastWid=-1;
+  NSString *fb=@"",*fi=@"",*fw=@"",*ts=@"",*zc=@"";
   long n=0;
   while(YES){
     double t=nowMs(); if(t-t0>dur) break;
@@ -131,20 +159,18 @@ static int cmd_sample(double dur, NSString *out, int targetWin){
       fb=fr.bundleIdentifier.length?fr.bundleIdentifier:(fr.localizedName?:@"?");
       fi=[NSString stringWithFormat:@"%d",fr.processIdentifier];
       CFArrayRef list=CGWindowListCopyWindowInfo(kCGWindowListOptionOnScreenOnly|kCGWindowListExcludeDesktopElements,kCGNullWindowID);
-      int order=0,idx=-1; NSString *fwv=@"?",*ts=@"?";
+      int order=0,idx=-1; NSString *fwv=@"?"; NSString *zcs=@"0";
       for(NSDictionary *w in (__bridge NSArray*)list){
         if([w[(id)kCGWindowLayer] intValue]!=0) continue;
         if(order==0) fwv=[NSString stringWithFormat:@"%@",w[(id)kCGWindowNumber]?:@"?"];
         if([w[(id)kCGWindowNumber] intValue]==targetWin && idx<0) idx=order;
         order++;
       }
+      zcs=[NSString stringWithFormat:@"%d",order];
       if(list)CFRelease(list);
-      fw=fwv; ts=[NSString stringWithFormat:@"%d",idx];
-      // current space id via private API
-      sp=@"?";
+      fw=fwv; ts=[NSString stringWithFormat:@"%d",idx]; zc=zcs;
     }
-    [buf appendFormat:@"%.3f\t%.2f\t%.2f\t%@\t%@\t%@\t%@\t%d\n",t,p.x,p.y,fb,fi,fw,ts,
-      (int)CGWindowListCopyWindowInfo?0:0];
+    [buf appendFormat:@"%.3f\t%.2f\t%.2f\t%@\t%@\t%@\t%@\t%@\n",t,p.x,p.y,fb,fi,fw,ts,zc];
     n++;
     if(buf.length>65536){ NSFileHandle *fh=[NSFileHandle fileHandleForWritingAtPath:out];[fh seekToEndOfFile];[fh writeData:[buf dataUsingEncoding:NSUTF8StringEncoding]];[fh closeFile];[buf setString:@""]; }
     usleep(10000);
@@ -158,7 +184,7 @@ static int cmd_sample(double dur, NSString *out, int targetWin){
 
 static void postUnicode(pid_t pid, NSString *s){
   NSUInteger len=[s length];
-  uniChar *chars=malloc(sizeof(uniChar)*len);
+  unsigned short *chars=malloc(sizeof(unsigned short)*len);
   [s getCharacters:chars range:NSMakeRange(0,len)];
   CGEventRef down=CGEventCreateKeyboardEvent(NULL,0,true);
   CGEventKeyboardSetUnicodeString(down,len,chars);
@@ -216,7 +242,48 @@ int main(int argc,char **argv){ @autoreleasepool {
   }
 
   if([cmd isEqualToString:@"space"]){
-    NSLog(@"space sub not used"); return 0;
+    NSString *sub=[NSString stringWithUTF8String:argv[2]];
+    void *h=sl();
+    if(!h){ printf("no_skylight\n"); return 1; }
+    CGSMainConnectionID_t mc=(CGSMainConnectionID_t)dlsym(h,"CGSMainConnectionID");
+    CGSCopyManagedDisplaySpaces_t cd=(CGSCopyManagedDisplaySpaces_t)dlsym(h,"CGSCopyManagedDisplaySpaces");
+    CGSAddWindowsToSpaces_t add=(CGSAddWindowsToSpaces_t)dlsym(h,"CGSAddWindowsToSpaces");
+    CGSRemoveWindowsFromSpaces_t rem=(CGSRemoveWindowsFromSpaces_t)dlsym(h,"CGSRemoveWindowsFromSpaces");
+    if(!mc||!cd){ printf("no_symbols\n"); return 1; }
+    int cid=mc();
+    if([sub isEqualToString:@"list"]){
+      CFArrayRef ds=cd(cid);
+      NSData *d=[NSJSONSerialization dataWithJSONObject:(__bridge id)ds options:0 error:nil];
+      printf("%s\n",[[[NSString alloc] initWithData:d encoding:NSUTF8StringEncoding] UTF8String]);
+      return 0;
+    }
+    if([sub isEqualToString:@"move"]&&add){
+      int sid=atoi(argv[3]);
+      CFMutableArrayRef wins=CFArrayCreateMutable(NULL,0,&kCFTypeArrayCallBacks);
+      for(int i=4;i<argc;i++){ int w=atoi(argv[i]); CFArrayAppendValue(wins,(const void*)(intptr_t)w); }
+      CFMutableArrayRef sps=CFArrayCreateMutable(NULL,0,&kCFTypeArrayCallBacks);
+      CFArrayAppendValue(sps,(const void*)(intptr_t)sid);
+      add(cid,wins,sps);
+      printf("moved\n"); return 0;
+    }
+    if([sub isEqualToString:@"remove"]&&rem){
+      int sid=atoi(argv[3]);
+      CFMutableArrayRef wins=CFArrayCreateMutable(NULL,0,&kCFTypeArrayCallBacks);
+      for(int i=4;i<argc;i++){ int w=atoi(argv[i]); CFArrayAppendValue(wins,(const void*)(intptr_t)w); }
+      CFMutableArrayRef sps=CFArrayCreateMutable(NULL,0,&kCFTypeArrayCallBacks);
+      CFArrayAppendValue(sps,(const void*)(intptr_t)sid);
+      rem(cid,wins,sps);
+      printf("removed\n"); return 0;
+    }
+    printf("unsupported\n"); return 1;
+  }
+
+  if([cmd isEqualToString:@"activate"]){
+    pid_t pid=atoi(argv[2]);
+    NSRunningApplication *r=[NSRunningApplication runningApplicationWithProcessIdentifier:pid];
+    BOOL ok=[r activateWithOptions:NSApplicationActivateIgnoringOtherApps];
+    printf("activated=%d bundle=%s\n",ok,[r.bundleIdentifier UTF8String]);
+    return ok?0:1;
   }
 
   if([cmd isEqualToString:@"ax"]){
@@ -263,6 +330,23 @@ int main(int argc,char **argv){ @autoreleasepool {
         }
       }
       return 0;
+    }
+    if([sub isEqualToString:@"enable"]){
+      AXUIElementRef app=appEl(pid);
+      AXError e=AXUIElementSetAttributeValue(app,CFSTR("AXEnhancedUserInterface"),kCFBooleanTrue);
+      printf("enhanced=%s\n",[axErr(e) UTF8String]);
+      return 0;
+    }
+    if([sub isEqualToString:@"setattr"]){
+      NSString *q=[NSString stringWithUTF8String:argv[4]];
+      NSString *a=[NSString stringWithUTF8String:argv[5]];
+      NSString *v=[NSString stringWithUTF8String:argv[6]];
+      AXUIElementRef m=firstMatch(pid,q);
+      if(!m){ printf("ok=false err=nomatch\n"); return 1; }
+      CFTypeRef tv=(CFTypeRef)([v isEqualToString:@"true"]?kCFBooleanTrue:([v isEqualToString:@"false"]?kCFBooleanFalse:(__bridge CFTypeRef)v));
+      AXError e=AXUIElementSetAttributeValue(m,(__bridge CFStringRef)a,tv);
+      printf("ok=%s err=%s\n",e==kAXErrorSuccess?"true":"false",[axErr(e) UTF8String]);
+      return e==kAXErrorSuccess?0:1;
     }
     if([sub isEqualToString:@"focused"]){
       AXUIElementRef app=appEl(pid);

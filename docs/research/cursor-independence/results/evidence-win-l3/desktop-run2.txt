@@ -1,0 +1,63 @@
+﻿== L3 desktop experiment 2026-12-18T12:00:08 ==
+parent winsta=Service-0x0-62cc21f$ desktop=Default session=0
+CreateDesktopW(cd-lab)=OK 3CC
+exe=C:\Users\macsmb\AppData\Local\Temp\winl3\WinL3Lab.exe cwd=C:\Users\macsmb\AppData\Local\Temp\winl3 cmd="C:\Users\macsmb\AppData\Local\Temp\winl3\WinL3Lab.exe" child "C:\Users\macsmb\AppData\Local\Temp\winl3\child-clicks.log"
+CreateProcessW(child on cd-lab)=True err=2 pid=18356
+EnumDesktopWindows(cd-lab)=True count=3 err=2
+  [cd-lab] hwnd=0x3E00178 pid=18356 title="cdlab-counter clicks=0"
+  [cd-lab] hwnd=0x5C301C0 pid=18356 title=".NET-BroadcastEventWindow.4.0.0.0.34f5582.0"
+  [cd-lab] hwnd=0x444009E pid=18356 title="C:\Users\macsmb\AppData\Local\Temp\winl3\WinL3Lab.exe"
+EnumWindows(Default desktop of same winsta)=True titled_windows=1
+  [Default] hwnd=0x280208 pid=23732 title="管理员: c:\windows\system32\windowspowershell\v1.0\powershell.exe"
+counter_hwnd=0x3E00178
+-- cursor --
+[Default] GetCursorPos (0,0)
+[cd-lab] SetCursorPos(100,100)=False err=1459; GetCursorPos=False (0,0) err=1459
+[cd-lab] SM_CXSCREEN=1024 SM_CYSCREEN=768 SM_CMONITORS=1
+[cd-lab] DwmIsCompositionEnabled hr=0x00000000 enabled=False
+[cd-lab] OpenInputDesktop=FAIL err=1
+[cd-lab] GetForegroundWindow=0x0 isCounter=False
+[Default] GetCursorPos after cd-lab SetCursorPos (0,0)  delta_from_before=0
+[Default] SetCursorPos(640,360)=False err=1459
+[cd-lab] GetCursorPos after Default SetCursorPos(640,360) (0,0)
+-- postmessage click --
+PostMessage #0 move=True down=True up=True err=0
+PostMessage #1 move=True down=True up=True err=0
+PostMessage #2 move=True down=True up=True err=0
+title_after_post=cdlab-counter clicks=3
+child_log=hwnd=65012088 pid=18356 desktop=? 
+mouse_down clicks=1 btn=Left @(60,120)
+mouse_down clicks=2 btn=Left @(60,120)
+mouse_down clicks=3 btn=Left @(60,120)
+
+[cd-lab] foreground after posts=0x0
+[Default] GetForegroundWindow=0x0
+-- capture --
+window_rect=(40,40)-(406,309) size=366x269
+GetWindowDC=E01020C
+PrintWindow(PW_RENDERFULLCONTENT)=True err=6
+  capture printwindow-cdlab.bmp: size=366x269 uniqueColors=1 nonBlackPx=0/98454 bbox=(2147483647,2147483647)-(-1,-1)
+BitBlt(windowDC)=False err=183
+  capture bitblt-windowdc.bmp: size=366x269 uniqueColors=1 nonBlackPx=0/98454 bbox=(2147483647,2147483647)-(-1,-1)
+[cd-lab] screenDC HORZRES=1024 VERTRES=768 BITSPIXEL=32 TECHNOLOGY=1
+[cd-lab] BitBlt(screenDC)=False err=0
+  capture screen-cdlab.bmp: size=1024x768 uniqueColors=1 nonBlackPx=0/786432 bbox=(2147483647,2147483647)-(-1,-1)
+[Default] screenDC HORZRES=1024 VERTRES=768
+[Default] BitBlt(screenDC)=False
+  capture screen-default.bmp: size=1024x768 uniqueColors=1 nonBlackPx=0/786432 bbox=(2147483647,2147483647)-(-1,-1)
+-- uia on cd-lab --
+spawn uiadesk on cd-lab=True err=0
+uia-cdlab.txt:
+winsta=Service-0x0-62cc21f$
+desktop=cd-lab
+root.name= class=#32769
+uia_window_count=0
+
+-- uia on Default desktop (parent process) --
+[Default-uia] window_count=0 seesCounter=False
+[Default-uia] FromHandle(cd-lab hwnd) OK name=cdlab-counter clicks=3 pid=18356
+-- cleanup --
+EnumDesktopWindows(cd-lab) after terminate=0
+CloseDesktop=True
+OpenDesktopW(cd-lab) after close=FAIL err=2 (desktop destroyed)
+child pid gone

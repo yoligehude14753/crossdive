@@ -1,0 +1,7 @@
+winsta=Service-0x0-62cc21f$
+desktop=cd-lab
+root.name= class=#32769
+uia_window_count=0
+uia_all_elements=0
+raw_children=0
+FromHandle(0x3E60178) EX ElementNotAvailableException 0x80040201

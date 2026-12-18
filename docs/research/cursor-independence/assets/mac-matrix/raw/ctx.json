@@ -1,0 +1,30 @@
+{
+ "textedit": {
+  "pid": 14643,
+  "wid": 14061
+ },
+ "finder": {
+  "pid": 648,
+  "wid": 13645
+ },
+ "settings": {
+  "pid": 91410,
+  "wid": 10596
+ },
+ "electron": {
+  "pid": 86026,
+  "wid": 13832
+ },
+ "java": {
+  "pid": 82993,
+  "wid": 13190
+ },
+ "libreoffice": {
+  "pid": 86943,
+  "wid": 13910
+ },
+ "canvas": {
+  "pid": 78564,
+  "wid": 13123
+ }
+}

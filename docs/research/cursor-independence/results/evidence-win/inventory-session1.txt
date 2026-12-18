@@ -1,0 +1,30 @@
+﻿SESSIONID=1 USER=LL\24183 TIME=2026-12-18T11:59:31.3129083+08:00
+=== Get-Process MainWindowHandle (session 1) ===
+
+   Id ProcessName          SessionId MainWindowHandle MainWindowTitle                                          
+   -- -----------          --------- ---------------- ---------------                                          
+ 4464 ApplicationFrameHost         1           327916 设置                                                       
+15456 explorer                     1            65956                                                          
+24352 GameViewer                   1            67040 网易UU远程                                                   
+17788 SystemSettings               1           264036 设置                                                       
+20464 tailscale-ipn                1           262660 Tailscale                                                
+21088 TextInputHost                1            66552 Windows 输入体验                                             
+ 6612 WindowsTerminal              1            66928 C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+
+
+
+=== EnumWindows top-level (Z order) ===
+[0] hwnd=0x101A4 pid=15456 proc=explorer class=Shell_TrayWnd rect=0,852,1440,900 title=""
+[1] hwnd=0x105E0 pid=24352 proc=GameViewer class=Qt51519QWindowIcon rect=260,86,1180,766 title="网易UU远程"
+[2] hwnd=0x40764 pid=17788 proc=SystemSettings class=Windows.UI.Core.CoreWindow rect=0,7,1440,859 title="设置"
+[3] hwnd=0x500EC pid=4464 proc=ApplicationFrameHost class=ApplicationFrameWindow rect=-7,-7,1446,858 title="设置"
+[4] hwnd=0x40204 pid=20464 proc=tailscale-ipn class=Walk Empty Dialog Class rect=320,126,1120,726 title="Tailscale"
+[5] hwnd=0x103F8 pid=21088 proc=TextInputHost class=Windows.UI.Core.CoreWindow rect=0,0,1440,900 title="Windows 输入体验"
+[6] hwnd=0x10244 pid=15456 proc=explorer class=DummyDWMListenerWindow rect=0,0,0,0 title=""
+[7] hwnd=0x10234 pid=15456 proc=explorer class=EdgeUiInputTopWndClass rect=15,0,1440,2 title=""
+[8] hwnd=0x1020E pid=15456 proc=explorer class=DummyDWMListenerWindow rect=0,0,0,0 title=""
+[9] hwnd=0x1020C pid=15456 proc=explorer class=DummyDWMListenerWindow rect=0,0,0,0 title=""
+[10] hwnd=0x1020A pid=15456 proc=explorer class=DummyDWMListenerWindow rect=0,0,0,0 title=""
+[11] hwnd=0x10208 pid=15456 proc=explorer class=DummyDWMListenerWindow rect=0,0,0,0 title=""
+[12] hwnd=0x10570 pid=6612 proc=WindowsTerminal class=CASCADIA_HOSTING_WINDOW_CLASS rect=-16000,-16000,-15843,-15975 title="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
+[13] hwnd=0x101CE pid=15456 proc=explorer class=Progman rect=0,0,1440,900 title="Program Manager"

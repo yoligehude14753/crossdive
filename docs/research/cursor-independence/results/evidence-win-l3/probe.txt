@@ -1,0 +1,14 @@
+﻿== identity ==
+user=macsmb session=0 pid=7768
+winsta=Service-0x0-62cc21f$
+threaddesktop=Default
+GetCursorPos=False (0,0) err=1459
+SM_CXSCREEN=1024 SM_CYSCREEN=768 SM_CMONITORS=1
+SetCursorPos(10,10)=False err=1459
+OpenInputDesktop=FAIL err=1
+DwmIsCompositionEnabled hr=0x00000000 enabled=False
+EnumDisplayMonitors=1
+EnumDisplayDevices=0
+GetForegroundWindow=0x0
+screenDC HORZRES=1024 VERTRES=768 BITSPIXEL=32 TECHNOLOGY=1
+EnumWindows(Default desktop)=1

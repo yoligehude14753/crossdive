@@ -1,0 +1,80 @@
+﻿== L3 desktop experiment desk=cd-lab 2026-12-18T12:06:49 ==
+parent winsta=Service-0x0-62cc21f$ desktop=Default session=0
+CreateDesktopW=cd-lab -> OK 408
+CreateProcessW on cd-lab=True err=2 pid=22036
+child log:
+child_start pid=22036 requested_desktop=cd-lab actual_desktop=cd-lab winsta=Service-0x0-62cc21f$
+RegisterClassW atom=49404 err=0
+CreateWindowEx hwnd=212140206 err=183
+IsWindowVisible=False style=0x14CF0000
+
+EnumDesktopWindows(cd-lab)=True count=2
+  [cd-lab] hwnd=0xCA500AE pid=22036 title="cdlab-counter clicks=0"
+  [cd-lab] hwnd=0x8700210 pid=22036 title="C:\Users\macsmb\AppData\Local\Temp\winl3\WinL3Lab.exe"
+EnumWindows(thread's desktop)=True titled=1
+  [current] hwnd=0x453009E pid=4836 title="管理员: c:\windows\system32\windowspowershell\v1.0\powershell.exe"
+counter_hwnd=0xCA500AE
+-- cursor --
+[current] GetCursorPos=False (0,0) err=1459
+[cd-lab] SetCursorPos(100,100)=False err=1459; GetCursorPos=False (0,0) err=1459
+[cd-lab] SM_CXSCREEN=1024 SM_CYSCREEN=768 SM_CMONITORS=1
+[cd-lab] DwmIsCompositionEnabled hr=0x00000000 enabled=False
+[cd-lab] OpenInputDesktop=FAIL err=1
+[cd-lab] GetForegroundWindow=0x0
+[current] GetCursorPos after cd-lab attempt (0,0)
+[current] SetCursorPos(640,360)=False err=1459
+[cd-lab] GetCursorPos after current-desktop SetCursorPos (0,0)
+-- postmessage click --
+PostMessage #0 move=True down=True up=True err=0
+PostMessage #1 move=True down=True up=True err=0
+PostMessage #2 move=True down=True up=True err=0
+title_after_post=cdlab-counter clicks=3
+child log after posts:
+child_start pid=22036 requested_desktop=cd-lab actual_desktop=cd-lab winsta=Service-0x0-62cc21f$
+RegisterClassW atom=49404 err=0
+CreateWindowEx hwnd=212140206 err=183
+IsWindowVisible=False style=0x14CF0000
+mouse_down clicks=1 lparam=7864380
+mouse_down clicks=2 lparam=7864380
+mouse_down clicks=3 lparam=7864380
+
+fg_current_after_posts=0x0
+-- sendinput --
+[sendinput] SendInput(3)=0 err=5
+sendinput_child_log_delta=0
+title_after_sendinput=cdlab-counter clicks=3
+-- capture --
+window_rect=40,40,460,360 size=420x320
+IsWindowVisible(cross-desktop query)=False style=0x14CF0000
+  PrintWindow(flags=0)=True err=6
+  capture printwindow0-cdlab.bmp: 420x320 uniqueColors=1 nonBlackPx=0/134400 bbox=2147483647,2147483647,-1,-1
+  PrintWindow(flags=1)=False err=1400
+  capture printwindow1-cdlab.bmp: 420x320 uniqueColors=1 nonBlackPx=0/134400 bbox=2147483647,2147483647,-1,-1
+GetWindowDC=0
+BitBlt(windowDC)=False err=1400
+  capture bitblt-windowdc-cdlab.bmp: 420x320 uniqueColors=1 nonBlackPx=0/134400 bbox=2147483647,2147483647,-1,-1
+  screen 1024x768 bpp=32 tech=1
+  BitBlt(screen)=False err=0
+  capture screen-current-cdlab.bmp: 1024x768 uniqueColors=1 nonBlackPx=0/786432 bbox=2147483647,2147483647,-1,-1
+  screen 1024x768 bpp=32 tech=1
+  BitBlt(screen)=False err=0
+  capture screen-cdlab.bmp: 1024x768 uniqueColors=1 nonBlackPx=0/786432 bbox=2147483647,2147483647,-1,-1
+-- uia in desktop cd-lab --
+spawn uiadesk on cd-lab=True err=0
+uia-cdlab.txt:
+winsta=Service-0x0-62cc21f$
+desktop=cd-lab
+root.name= class=#32769
+uia_window_count=0
+uia_all_elements=0
+raw_children=0
+FromHandle(0xCA500AE) EX ElementNotAvailableException 0x80040201
+
+-- uia from current desktop --
+[current-uia] window_count=0 seesTarget=False
+[current-uia] FromHandle(target) EX ElementNotAvailableException 0x80040201
+-- cleanup --
+EnumDesktopWindows(cd-lab) after terminate=0
+CloseDesktop=True
+OpenDesktopW after close=FAIL err=2 (destroyed)
+child pid gone

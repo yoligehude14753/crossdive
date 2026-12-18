@@ -1,0 +1,125 @@
+﻿
+=== optional-features-specific ===
+Microsoft-Hyper-V-All = <NOT PRESENT>
+Microsoft-Hyper-V = <NOT PRESENT>
+Containers-DisposableClientVM = <NOT PRESENT>
+VirtualMachinePlatform = Enabled
+Microsoft-Windows-Subsystem-Linux = Disabled
+RemoteDesktopServices-RemoteFX = <NOT PRESENT>
+
+=== all-features-matching ===
+
+FeatureName                          State
+-----------                          -----
+Microsoft-RemoteDesktopConnection  Enabled
+HypervisorPlatform                Disabled
+
+
+
+
+=== rdp-binaries ===
+C:\Windows\System32\termsrv.dll = True
+C:\Windows\System32\mstsc.exe = True
+C:\Windows\System32\rdpclip.exe = True
+C:\Windows\System32\WindowsSandbox.exe = False
+C:\Windows\System32\vmcompute.exe = True
+
+=== rdp-registry ===
+fDenyTSConnections=1
+WinStations\RDP-Tcp exists=True
+RDP-Tcp.PortNumber=3389
+RDP-Tcp.SecurityLayer=2
+RDP-Tcp.UserAuthentication=1
+
+=== firewall-rdp-rules ===
+
+
+=== pnp-display ===
+
+
+Status       : OK
+Class        : Display
+FriendlyName : GameViewer Virtual Display Adapter
+InstanceId   : ROOT\DISPLAY\0000
+
+Status       : OK
+Class        : Display
+FriendlyName : Intel(R) Arc(TM) Graphics
+InstanceId   : PCI\VEN_8086&DEV_7D55&SUBSYS_381317AA&REV_08\3&11583659&1&10
+
+
+
+
+
+=== pnp-gameviewer ===
+
+
+Status       : OK
+Class        : Display
+FriendlyName : GameViewer Virtual Display Adapter
+InstanceId   : ROOT\DISPLAY\0000
+
+
+
+
+
+=== idd-driver-files ===
+
+
+=== vbs-hvci ===
+
+
+VirtualizationBasedSecurityStatus : 2
+SecurityServicesRunning           : {2}
+SecurityServicesConfigured        : {2}
+
+
+
+
+
+=== license ===
+锟斤拷锟斤拷锟饺拷锟斤拷锟芥本: 10.0.26100.9974
+
+锟斤拷锟斤拷: Windows(R), CoreCountrySpecific edition
+锟斤拷锟斤拷: Windows(R) Operating System, OEM_DM channel
+锟斤拷锟斤拷 ID: 847bb612-a888-441f-a947-a684ddd9099f
+应锟矫筹拷锟斤拷 ID: 55c92734-d682-4d71-983e-d6ec3f16059f
+锟斤拷展 PID: 03612-03423-196-368020-02-2052-26100.0000-3512025
+锟斤拷品锟斤拷钥通锟斤拷: OEM:DM
+锟斤拷装 ID: 024946097138567768422287173526664549877911702758234125410785206
+使锟斤拷证锟斤拷 URL: https://activation-v2.sls.microsoft.com/SLActivateProduct/SLActivateProduct.asmx?configextension=DM
+锟斤拷证 URL: https://validation-v2.sls.microsoft.com/SLWGA/slwga.asmx
+锟斤拷锟街诧拷品锟斤拷钥: DDBWX
+
+
+=== session1-remote-stack ===
+
+   Id ProcessName       SessionId UserName           
+   -- -----------       --------- --------           
+24352 GameViewer                1 LL\24183           
+ 9800 GameViewerHealthd         1 NT AUTHORITY\SYSTEM
+ 9708 GameViewerServer          1 NT AUTHORITY\SYSTEM
+20464 tailscale-ipn             1 LL\24183           
+
+
+
+
+=== cpu-virt ===
+
+
+Name                                    : Intel(R) Core(TM) Ultra 7 155H
+VirtualizationFirmwareEnabled           : False
+VMMonitorModeExtensions                 : False
+SecondLevelAddressTranslationExtensions : False
+
+
+
+
+hypervisorlaunchtype:
+
+hypervisorlaunchtype    Auto
+
+=== memory ===
+31.4 GB RAM, 22 logical CPUs
+
+

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "win-L3-touch-winforms",
+    "platform": "windows",
+    "layer": "L3",
+    "target": "winforms",
+    "target_class": "win32",
+    "op": "press",
+    "method": "touch_inject",
+    "preconditions": "background",
+    "pointer_delta_px": 0,
+    "pointer_samples": 24,
+    "focus_changes": 0,
+    "zorder_changed": false,
+    "action_effective": true,
+    "readback_ok": false,
+    "readback_evidence": "",
+    "latency_ms": 82,
+    "cleanup_ok": true,
+    "notes": "PT_TOUCH via CreateSyntheticPointerDevice(PT_TOUCH,1,feedback=1): device created, DOWN and UP injected (err=0), real cursor delta 0 px. Target WinForms window recorded no WM_POINTER*/WM_LBUTTONDOWN and its label did not change. Boundary: the test window was occluded and POINTER_INFO.hwndTarget was NULL, so delivery went to whatever window was topmost at that screen point."
+  }
+]

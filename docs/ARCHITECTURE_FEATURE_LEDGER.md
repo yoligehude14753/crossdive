@@ -17,7 +17,7 @@
 
 ## 接入与发布边界
 
-- 官网是纯静态目录 `site/`。页面由阿里云北京 `/var/www/crossdive/site` 提供，经 cloudflared 隧道 `crossdive-bj` 转到 `crossdive.yoliyoli.uk`；`crossdive-site.service` 与 `cloudflared-crossdive.service` 两个 systemd 单元常驻。12 条演示视频与 `crossdive-0.1.1.zip` 不在源站分发：`site/app.js` 在非本机访问时把视频指向 GitHub Release `v0.1.1` 的资产（实测 3.5–4.2 MB/s），下载链接同样指向该 Release。源站自测 10/10 稳定、0.85 s；页面在真实浏览器加载 2.2–2.9 s。已知上限：Cloudflare 默认不缓存 HTML（`/` 每次回源），国内到 CF LAX 的连接抖动会表现为页面偶发 1–17 s 延迟；要压到 1 s 内需要在 CF 给 HTML 加 Cache Rule，或整体迁到 CF Pages。
+- 官网是纯静态目录 `site/`，部署在 Cloudflare Pages 项目 `crossdive`（`wrangler pages deploy site`），自定义域 `crossdive.yoliyoli.uk` 由 Pages 签发证书，没有源站、没有隧道、没有常驻机器。12 条演示视频与 `crossdive-0.1.1.zip` 不在 Pages 上分发：`site/app.js` 在非本机访问时指向 GitHub Release `v0.1.1` 的资产（实测 3.5–4.2 MB/s），页脚与安装步骤的下载链接同样指向该 Release。真实浏览器整页加载 2.0 s，其中 HTML 0.47–0.54 s。已知上限：本机到 Cloudflare 的边缘链路会偶发抖动（同一分钟内 0.8–15 s），与源站位置无关；视频走 GitHub 正是为了绕开这一段。
 - 使用 Node.js 20+ 和 npm，在长期保留的解压目录安装依赖并构建。[安装器](../src/commands/init.ts)通过 `--target` 限定宿主，默认安装 Skill 与[本地启动器](../src/runtime/host-config.ts)，自动更新已知旧版和未改动的受管 Skill。`--mcp` 可额外注册 MCP，Claude Desktop 仅用 MCP。启动器和 MCP 均绑定本机 Node 与 CLI 的绝对路径，移动目录或更换 Node 后需重新安装。
 - 当前 0.1.1 ZIP 的 SHA-256 为 `330e2ee40b5df28f37589e4ec198c164d7eb3c84d623b8adf8b73d0e99aefd8b`。Windows 11 win-host、macOS 和 K20 的验收均从该包解压构建。全量回归 341 项，339 项通过、0 项失败。自动跳过的两项已另测，win-host 实际运行原生权限探针，Mac 用合成音频验证原生编码器输出 16 kHz 单声道 PCM WAV。
 - win-host 的交互会话 1 返回 `available`，首次读屏耗时 2079 毫秒。真实 WinForms 测试窗口内按编号点击一次，计数变为 1。输入 `验收 中文🚀 A7` 一次，表单事件和 UI Automation 回读均逐字一致。SSH 会话 0 正确返回 `session-zero`，临时任务、测试进程及远端目录已清理。此前的 30 秒握手超时未复现，原因仍未确定。

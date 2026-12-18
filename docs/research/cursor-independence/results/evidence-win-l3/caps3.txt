@@ -1,0 +1,48 @@
+﻿=== gameviewer display driver ===
+
+KeyName                      Data                              
+-------                      ----                              
+DEVPKEY_Device_DeviceDesc    GameViewer Virtual Display Adapter
+DEVPKEY_Device_Service       WUDFRd                            
+DEVPKEY_Device_Manufacturer  GameViewer                        
+DEVPKEY_Device_DriverDate    2026/2/28 8:00:00                 
+DEVPKEY_Device_DriverVersion 15.6.5.199                        
+DEVPKEY_Device_DriverInfPath oem143.inf                        
+
+
+
+inf:
+oem143.inf
+service:
+WUDFRd
+=== installed inf (oem*.inf) matching gameviewer/idd ===
+C:\Windows\INF\oem143.inf
+C:\Windows\INF\oem2.inf
+=== sessions (quser) ===
+C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe : quser : The term 'quser' is not recognized as the name of a
+ cmdlet, function, script file, or operable program. Check t
+所在位置 行:1 字符: 209
++ ... 1.txt 2>&1; C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (quser : The ter...rogram. Check t:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+he spelling of the name, or if a path was included, verify that the path is correct and try again.
+At C:\Users\macsmb\AppData\Local\Temp\winl3\caps3.ps1:9 char:2
++ (quser 2>&1 | Out-String)
++  ~~~~~
+    + CategoryInfo          : ObjectNotFound: (quser:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+=== rdp settings page / licensing hints ===
+RemoteDesktop settings page key=False
+RDP host licensing: termsrv present, product edition=CoreCountrySpecific
+=== display monitors (machine-wide, may fail in session0) ===
+
+Name               ScreenWidth ScreenHeight Status
+----               ----------- ------------ ------
+榛樿鐩戣鍣?                                      OK    
+Lenovo HDR Monitor                          OK    
+
+
+
