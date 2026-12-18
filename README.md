@@ -6,7 +6,7 @@ Let your AI agent read and operate your computer and Android phone. In the conve
 
 ## Install in your current agent
 
-Download `crossdive-0.1.1.zip` from [crossdive.yoliyoli.uk](https://crossdive.yoliyoli.uk/crossdive-0.1.1.zip), extract it to a directory you can keep, then open it in your agent. You’ll need Node.js 20 or later and npm.
+Download `crossdive-0.1.1.zip` from [the v0.1.1 release](https://github.com/yoligehude14753/crossdive/releases/download/v0.1.1/crossdive-0.1.1.zip), extract it to a directory you can keep, then open it in your agent. You’ll need Node.js 20 or later and npm.
 
 **Paste this into your agent**
 

@@ -13,6 +13,10 @@
   const description = $('meta[name="description"]'), enDescription = description.content, enTitle = document.title;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const params = new URLSearchParams(location.search);
+  // 演示视频体积大，线上走 GitHub Release 资产；本地 file:// 或 127.0.0.1 仍读同目录。
+  const offline = location.protocol === 'file:' || ['127.0.0.1','localhost'].includes(location.hostname);
+  const mediaBase = offline ? 'media/player/'
+    : 'https://github.com/yoligehude14753/crossdive/releases/download/v0.1.1/';
   let saved;
   try {saved = localStorage.getItem('crossdive-language');} catch {}
   let zh = (params.get('lang') || saved || navigator.language.split('-')[0]) === 'zh';
@@ -72,7 +76,7 @@
     });
     cues = recordings[file];
     video.dataset.file = file;
-    video.src = `media/player/${file}.mp4`;
+    video.src = `${mediaBase}${file}.mp4`;
     video.load();
     wantsPlay = play;
     controls();render();sync();

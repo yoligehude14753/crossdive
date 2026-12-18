@@ -58,7 +58,8 @@ const server = createServer(async (req, res) => {
   const etag = `W/"${info.size.toString(16)}-${Math.floor(info.mtimeMs).toString(16)}"`;
   const headers = {
     "content-type": TYPES[path.extname(file).toLowerCase()] ?? "application/octet-stream",
-    "cache-control": file.endsWith(".html") ? "no-cache" : "public, max-age=3600",
+    // 页面本身很短，60 秒足够新；其余静态资源给一天，让 Cloudflare 边缘直接出。
+    "cache-control": /\.html?$/.test(file) ? "public, max-age=60" : "public, max-age=86400",
     "last-modified": info.mtime.toUTCString(),
     "etag": etag,
     "accept-ranges": "bytes",

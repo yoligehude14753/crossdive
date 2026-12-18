@@ -6,7 +6,7 @@
 
 ## 安装到当前助手
 
-从 [crossdive.yoliyoli.uk](https://crossdive.yoliyoli.uk/crossdive-0.1.1.zip) 下载 `crossdive-0.1.1.zip`，解压到长期保留的目录，用助手打开它。需要 Node.js 20 或更高版本和 npm。
+从 [v0.1.1 release](https://github.com/yoligehude14753/crossdive/releases/download/v0.1.1/crossdive-0.1.1.zip) 下载 `crossdive-0.1.1.zip`，解压到长期保留的目录，用助手打开它。需要 Node.js 20 或更高版本和 npm。
 
 **复制给助手**
 
