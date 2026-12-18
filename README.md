@@ -10,9 +10,9 @@ CrossDive lets your AI assistant read the screen, click buttons, type, and check
 
 [Watch the editing demo](https://crossdive.yoliyoli.uk/?lang=en&scene=mac-video) · [Download MP4 with audio](https://raw.githubusercontent.com/yoligehude14753/crossdive/main/site/media/mac-video.mp4)
 
-**More demos** · [Switch YouTube videos](https://crossdive.yoliyoli.uk/?lang=en&scene=youtube) · [Preview a CAD print](https://crossdive.yoliyoli.uk/?lang=en&scene=win-cad) · [Send a route to a watch](https://crossdive.yoliyoli.uk/?lang=en&scene=watch) · [Find a flight](https://crossdive.yoliyoli.uk/?lang=en&scene=travel) · [Draft a reply](https://crossdive.yoliyoli.uk/?lang=en&scene=mail)
+**More demos** · [Switch YouTube videos](https://crossdive.yoliyoli.uk/?lang=en&scene=youtube) · [Preview a CAD print](https://crossdive.yoliyoli.uk/?lang=en&scene=win-cad) · [Find a flight](https://crossdive.yoliyoli.uk/?lang=en&scene=travel) · [Draft a reply](https://crossdive.yoliyoli.uk/?lang=en&scene=mail)
 
-These English demos use simulated interfaces. The watch demo ends while sync is pending. The Chinese train demo uses footage from the 12306 app on a real phone. We haven’t verified that an agent can complete these workflows end to end.
+This demo uses a simulated interface. The Chinese train demo uses footage from the 12306 app on a real phone. We haven’t verified that an agent can complete these workflows end to end.
 
 ## Quick start
 

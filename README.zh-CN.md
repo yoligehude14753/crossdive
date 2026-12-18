@@ -12,9 +12,9 @@ CrossDive 让 Codex、Claude Code 等助手读出窗口里的按钮和输入框�
 
 [播放剪辑演示](https://crossdive.yoliyoli.uk/?lang=zh&scene=mac-video) · [下载有声 MP4](https://raw.githubusercontent.com/yoligehude14753/crossdive/main/site/media/mac-video-zh.mp4)
 
-**更多演示**　[YouTube 换片](https://crossdive.yoliyoli.uk/?lang=zh&scene=youtube) · [CAD 打印预览](https://crossdive.yoliyoli.uk/?lang=zh&scene=win-cad) · [发送路线到手表](https://crossdive.yoliyoli.uk/?lang=zh&scene=watch) · [查高铁余票](https://crossdive.yoliyoli.uk/?lang=zh&scene=travel) · [起草回信](https://crossdive.yoliyoli.uk/?lang=zh&scene=mail)
+**更多演示**　[YouTube 换片](https://crossdive.yoliyoli.uk/?lang=zh&scene=youtube) · [CAD 打印预览](https://crossdive.yoliyoli.uk/?lang=zh&scene=win-cad) · [查高铁余票](https://crossdive.yoliyoli.uk/?lang=zh&scene=travel) · [起草回信](https://crossdive.yoliyoli.uk/?lang=zh&scene=mail)
 
-高铁片剪自 12306 真机录屏，其余场景使用模拟界面。手表片停在等待同步。以上视频展示操作流程，尚未验证助手能独立完成这些任务。
+高铁片剪自 12306 真机录屏，其余场景使用模拟界面。以上视频展示操作流程，尚未验证助手能独立完成这些任务。
 
 ## 快速安装
 

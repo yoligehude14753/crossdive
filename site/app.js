@@ -69,7 +69,7 @@
     const scene = item.dataset.scene;
     const file = scene === 'travel' ? tr('flight-en','train') : scene+(zh ? '-zh' : '');
     stage.dataset.scene = scene;
-    stage.classList.toggle('portrait',scene === 'watch' || scene === 'travel');
+    stage.classList.toggle('portrait',scene === 'travel');
     scenes.forEach(button => {
       button.setAttribute('aria-pressed', String(button === item));
       button.style.removeProperty('--progress');
