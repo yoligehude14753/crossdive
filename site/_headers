@@ -1,0 +1,16 @@
+# Cloudflare Pages 缓存头：视频/字体/图片长缓存，页面短缓存。
+/media/*
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/*.js
+  Cache-Control: public, max-age=3600
+/*.css
+  Cache-Control: public, max-age=3600
+/*.svg
+  Cache-Control: public, max-age=86400
+/
+  Cache-Control: public, max-age=60
+/index.html
+  Cache-Control: public, max-age=60

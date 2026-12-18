@@ -76,6 +76,7 @@
     });
     cues = recordings[file];
     video.dataset.file = file;
+    video.poster = `media/poster/${file}.webp`;
     video.src = `${mediaBase}${file}.mp4`;
     video.load();
     wantsPlay = play;
