@@ -18,14 +18,14 @@ CrossDive 让 Codex、Claude Code 等助手读出窗口里的按钮和输入框�
 
 ## 快速安装
 
-准备好 **Node.js 20+ 和 npm**。[下载源码包](https://github.com/yoligehude14753/crossdive/releases/download/v0.1.1/crossdive-0.1.1.zip)，解压到准备长期保留的位置，在含 `package.json` 的目录打开终端。启动器会记住这个目录的绝对路径。
+准备好 **Node.js 20+**。包已发布在 npm：[`crossdive`](https://www.npmjs.com/package/crossdive)。不用克隆仓库，`npx` 会拉取并安装，启动器会记住它落地的位置。
 
 下面以 **Codex** 为例。使用 Claude Code、Antigravity 或 WorkBuddy 时，把命令中的 `codex` 分别换成 `claude`、`agy` 或 `workbuddy`。
 
 **macOS / Linux**
 
 ```bash
-npm ci && npm run build && node dist/src/cli.js init --target codex --no-mcp --json
+npx -y crossdive@0.1.1 init --target codex --no-mcp --json
 ```
 
 **Windows PowerShell / cmd**

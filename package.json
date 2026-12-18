@@ -17,7 +17,9 @@
     "README.zh-CN.md",
     "assets",
     "LICENSE",
-    "!dist/src/**/*.map"
+    "!dist/src/**/*.map",
+    "!docs/research/**",
+    "!docs/testing/**"
   ],
   "repository": {
     "type": "git",

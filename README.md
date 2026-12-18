@@ -16,12 +16,12 @@ These English demos use simulated interfaces. The watch demo ends while sync is 
 
 ## Quick start
 
-Install **Node.js 20+ and npm**. [Download the source ZIP](https://github.com/yoligehude14753/crossdive/releases/download/v0.1.1/crossdive-0.1.1.zip), extract it to a folder you plan to keep, and open a terminal in the directory containing `package.json`. The launcher stores the absolute path to that directory.
+Install **Node.js 20+**. The package is on npm as [`crossdive`](https://www.npmjs.com/package/crossdive). Nothing is cloned; `npx` fetches it and the launcher records where it landed.
 The commands below install the skill for **Codex**. For Claude Code, Antigravity, or WorkBuddy, replace `codex` with `claude`, `agy`, or `workbuddy`, respectively.
 
 **macOS / Linux**
 ```bash
-npm ci && npm run build && node dist/src/cli.js init --target codex --no-mcp --json
+npx -y crossdive@0.1.1 init --target codex --no-mcp --json
 ```
 
 **Windows PowerShell / cmd**
