@@ -1,89 +1,70 @@
 # <img src="site/mark.svg" width="36" height="36" alt=""> CrossDive
 
-**简体中文** · [English](README.en.md)　｜　[官网](https://crossdive.yoliyoli.uk/?lang=zh) · [快速安装](#快速安装) · [下载 v0.1.1](https://github.com/yoligehude14753/crossdive/releases/download/v0.1.1/crossdive-0.1.1.zip)
+**English** · [简体中文](README.zh-CN.md) · [Website](https://crossdive.yoliyoli.uk/?lang=en) · [Quick start](#quick-start) · [Download v0.1.1](https://github.com/yoligehude14753/crossdive/releases/download/v0.1.1/crossdive-0.1.1.zip)
 
-**在你常用的 AI 助手里，用一句话操作电脑和 Android 手机。**
+CrossDive lets your AI assistant read the screen, click buttons, type, and check the result on your computer or Android phone.
 
-CrossDive 让 Codex、Claude Code 等助手读出窗口里的按钮和输入框，按编号点击、输入文字，再读一次屏幕核对结果。接上 Android 后，助手还能在手机的后台虚拟屏里操作应用。
+> “Trim the first two seconds and add a one-second fade-in.”
 
-> “把开头两秒剪掉，再加一秒淡入。”
+[![Simulated Mac video edit showing the trim and fade-in on the timeline. Click to open the demo player.](assets/trim-en.webp)](https://crossdive.yoliyoli.uk/?lang=en&scene=mac-video)
 
-[![Mac 剪辑模拟演示，裁掉开头两秒并加上一秒淡入。点击打开官网播放器。](assets/trim-zh.webp)](https://crossdive.yoliyoli.uk/?lang=zh&scene=mac-video)
+[Watch the editing demo](https://crossdive.yoliyoli.uk/?lang=en&scene=mac-video) · [Download MP4 with audio](https://raw.githubusercontent.com/yoligehude14753/crossdive/main/site/media/mac-video.mp4)
 
-[播放剪辑演示](https://crossdive.yoliyoli.uk/?lang=zh&scene=mac-video) · [下载有声 MP4](https://raw.githubusercontent.com/yoligehude14753/crossdive/main/site/media/mac-video-zh.mp4)
+**More demos** · [Switch YouTube videos](https://crossdive.yoliyoli.uk/?lang=en&scene=youtube) · [Preview a CAD print](https://crossdive.yoliyoli.uk/?lang=en&scene=win-cad) · [Send a route to a watch](https://crossdive.yoliyoli.uk/?lang=en&scene=watch) · [Find a flight](https://crossdive.yoliyoli.uk/?lang=en&scene=travel) · [Draft a reply](https://crossdive.yoliyoli.uk/?lang=en&scene=mail)
 
-**更多演示**　[YouTube 换片](https://crossdive.yoliyoli.uk/?lang=zh&scene=youtube) · [CAD 打印预览](https://crossdive.yoliyoli.uk/?lang=zh&scene=win-cad) · [发送路线到手表](https://crossdive.yoliyoli.uk/?lang=zh&scene=watch) · [查高铁余票](https://crossdive.yoliyoli.uk/?lang=zh&scene=travel) · [起草回信](https://crossdive.yoliyoli.uk/?lang=zh&scene=mail)
+These English demos use simulated interfaces. The watch demo ends while sync is pending. The Chinese train demo uses footage from the 12306 app on a real phone. We haven’t verified that an agent can complete these workflows end to end.
 
-高铁片剪自 12306 真机录屏，其余场景使用模拟界面。手表片停在等待同步。以上视频展示操作流程，尚未验证助手能独立完成这些任务。
+## Quick start
 
-## 快速安装
-
-准备好 **Node.js 20+ 和 npm**。[下载源码包](https://github.com/yoligehude14753/crossdive/releases/download/v0.1.1/crossdive-0.1.1.zip)，解压到准备长期保留的位置，在含 `package.json` 的目录打开终端。启动器会记住这个目录的绝对路径。
-
-下面以 **Codex** 为例。使用 Claude Code、Antigravity 或 WorkBuddy 时，把命令中的 `codex` 分别换成 `claude`、`agy` 或 `workbuddy`。
+Install **Node.js 20+ and npm**. [Download the source ZIP](https://github.com/yoligehude14753/crossdive/releases/download/v0.1.1/crossdive-0.1.1.zip), extract it to a folder you plan to keep, and open a terminal in the directory containing `package.json`. The launcher stores the absolute path to that directory.
+The commands below install the skill for **Codex**. For Claude Code, Antigravity, or WorkBuddy, replace `codex` with `claude`, `agy`, or `workbuddy`, respectively.
 
 **macOS / Linux**
-
 ```bash
 npm ci && npm run build && node dist/src/cli.js init --target codex --no-mcp --json
 ```
 
 **Windows PowerShell / cmd**
-
 ```powershell
 cmd.exe /d /c "npm.cmd ci && npm.cmd run build && node dist/src/cli.js init --target codex --no-mcp --json"
 ```
 
-确认 `ok` 为 `true`，查看 `warnings`，然后在助手里新开一个对话，试试这句话。
+Once `ok` is `true`, review any `warnings`, open a new chat in your assistant, and try this prompt.
+> What’s in my current desktop window? Only report what you can read right now. Don’t click or type anything.
 
-> 看看我当前的电脑窗口。只告诉我这次读到了什么，先别点击或输入。
+<details><summary>Other agents, shared skills, and Claude Desktop</summary>
 
-如果应用只公开了窗口标题，助手就只能确认窗口名称。可读的按钮和输入框取决于应用的辅助功能支持。
-
-<details>
-<summary>其他助手、共享 Skill 目录和 Claude Desktop</summary>
-
-- Cursor、Qoder 和 Gemini 对应 `cursor`、`qoder` 和 `gemini`。
-- 多个助手共用 `~/.agents/skills` 时用 `--target agents`。如需指定其他目录，把 `--target codex` 换成 `--skills-dir "助手实际扫描的绝对路径"`。
-- Claude Desktop 通过 MCP 接入。构建后执行 `node dist/src/cli.js init --target claude-desktop --json`，然后重启 Claude Desktop。
-
+- Use `cursor`, `qoder`, or `gemini` for Cursor, Qoder, or Gemini.
+- Use `--target agents` for the shared `~/.agents/skills` directory. For a custom location, replace `--target codex` with `--skills-dir "/absolute/path/to/skills"` using the directory your agent scans.
+- Claude Desktop uses MCP. After building, run `node dist/src/cli.js init --target claude-desktop --json` and restart Claude Desktop.
 </details>
 
-## 真机上试过的三件事
+## What we tested on real devices
 
-| 设备 | 操作 | 实测结果 |
+| Device | Task | Observed result |
 | --- | --- | --- |
-| macOS | 打开计算器，用鼠标点出 128 × 36，再读出结果。 | 点击 7 次，读回 `4,608`。 |
-| Windows 11 | 在当前输入框填入 `验收 中文🚀 A7`，再检查一遍。 | 测试窗口读回的中文、空格和 Emoji 逐字一致。 |
-| Android 11 · K20 Pro | 在后台屏打开设置，向下滚动一次。 | 滚动前后都能读到控件，画面已变化，控件数从 31 变为 30。 |
+| macOS | Click the buttons for 128 × 36 in Calculator and read the result. | After seven clicks, the display read `4,608`. |
+| Windows 11 | Type `验收 中文🚀 A7` into the focused field and check it. | The test form returned an exact match, including spaces, Chinese characters, and the emoji. |
+| Android 11 · K20 Pro | Open Settings on the background display and scroll down once. | Both screen reads succeeded. The frame changed and the control count went from 31 to 30. |
 
-## 设备与权限
+## Devices and permissions
 
-桌面操作使用你的系统鼠标，点击时会短暂显示波纹。Android 后台屏可以单独预览，用完后运行 `crossdive phone bg stop` 释放。
+Desktop clicks use your system pointer. A brief ripple marks each click. On Android, the agent can operate an app on a separate virtual display. You can preview it in your browser and release it with `crossdive phone bg stop`.
 
-| 平台 | 首次使用 |
+| Platform | First use |
 | --- | --- |
-| macOS 13+ | 安装 Command Line Tools（`xcode-select --install`），按提示为运行助手的应用开启「辅助功能」。需要截图时再授予录屏权限。 |
-| Windows 10 / 11 | 在已登录、已解锁的桌面操作普通权限窗口。SSH 会话 0 无法读取交互桌面，遇到 UAC 请在设备上处理。 |
-| Linux | X11 需要截图工具和 `xdotool`，只能读取窗口信息。Wayland 支持有限。 |
-| Android 11+ | 安装含 `adb` 的 Android Platform Tools，通过 USB 或无线调试连接。部分小米、红米设备还需开启「USB 调试（安全设置）」。[连接指南](docs/connectivity.md) |
+| macOS 13+ | Install Command Line Tools (`xcode-select --install`). Grant Accessibility to the app running the agent when prompted. Screenshots require Screen Recording permission. |
+| Windows 10 / 11 | Use an unlocked interactive desktop and a non-elevated window. SSH session 0 cannot read the interactive desktop. Handle UAC prompts on the device. |
+| Linux | X11 requires a screenshot tool and `xdotool`. Screen reads provide window information only. Wayland support is limited. |
+| Android 11+ | Install Android Platform Tools for `adb`, then connect over USB or wireless debugging. Some Xiaomi and Redmi devices also require **USB debugging (Security settings)**. [Connection guide](docs/connectivity.md) |
 
-<details>
-<summary>检查权限、手动读屏或卸载</summary>
+<details><summary>Check permissions, read the desktop, or uninstall</summary>
 
-在安装目录中逐条运行。Windows 只有在 `windowsAccess.status` 为 `available` 时才能继续读屏。
+From the installation directory, run `node dist/src/cli.js permissions --check --only accessibility --json`. On Windows, proceed only if `windowsAccess.status` is `available`. Then run `node dist/src/cli.js screen --device desktop --json`. If `readStatus` is `readable`, use only the details returned by that call. A title alone confirms only the window name. For `unavailable`, check the reported reason.
 
-```bash
-node dist/src/cli.js permissions --check --only accessibility --json
-node dist/src/cli.js screen --device desktop --json
-```
-
-`readStatus` 为 `readable` 时，以这次返回的窗口和控件为准。`empty` 表示没有读到可用控件，`unavailable` 时请查看返回的原因。
-
-运行 `node dist/src/cli.js uninstall --dry-run` 预览卸载范围。默认检查所有已知助手，确认后去掉 `--dry-run` 执行。自定义目录安装时，卸载也传入相同的 `--skills-dir`。
-
+Run `node dist/src/cli.js uninstall --dry-run` to preview removals across all known agents. Review the list before omitting `--dry-run`. For a custom installation, pass the same `--skills-dir` when uninstalling.
 </details>
 
-[命令行参考](CONTRACT-CLI.md) · [Skill 使用说明](skills/crossdive/SKILL.md) · [应用操作手册](skills/crossdive/apps/) · [项目现状与验证记录](docs/ARCHITECTURE_FEATURE_LEDGER.md)
+[CLI reference](CONTRACT-CLI.md) · [Agent skill](skills/crossdive/SKILL.md) · [App guides](skills/crossdive/apps/) · [Project status and test results (Chinese)](docs/ARCHITECTURE_FEATURE_LEDGER.md)
 
-[MIT 许可证](LICENSE) · Android 后台屏的设计借鉴了 Mika 的 Apache-2.0 虚拟显示项目，代码由 CrossDive 独立实现。
+[MIT license](LICENSE) · The Android background display draws on Mika’s Apache-2.0 virtual display work. CrossDive implements it independently.
